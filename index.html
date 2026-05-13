@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodenkoffer Schulsozialarbeit</title>
+<style>
+:root{
+  --bg:#f4f5f8;
+  --card:#ffffff;
+  --text:#1c2433;
+  --muted:#5b6478;
+  --line:#dde1ea;
+  --accent:#2c3e6e;
+  --accent-light:#e8edf7;
+  --gold:#b89a4a;
+  --shadow:0 1px 3px rgba(28,36,51,.06),0 1px 2px rgba(28,36,51,.04);
+  --shadow-lg:0 4px 16px rgba(28,36,51,.08),0 2px 4px rgba(28,36,51,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+/* Barrierefreiheit: sichtbare Fokus-Indikatoren auf allen interaktiven Elementen, nur bei Tastatur-Fokus */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mode-btn:focus-visible{outline-offset:-3px}
+.vignette-option:focus-visible{outline-offset:0;outline-width:3px}
+.card:focus-visible{outline-offset:0;outline-width:3px;border-radius:8px}
+/* Skip-Link fuer Screenreader und Tastatur-Nutzer */
+.skip-link{position:absolute;top:-100px;left:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-weight:600;z-index:99999;text-decoration:none}
+.skip-link:focus{top:0;outline:3px solid var(--gold);outline-offset:-3px}
+/* Screenreader-only Helfer */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+input,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none}
+
+.app{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+
+.topbar{padding:24px 0 20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.topbar-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:48px;height:48px;background:var(--accent);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21px;letter-spacing:0.5px;flex-shrink:0}
+.title-block{flex:1;min-width:200px}
+.title-block h1{font-size:23px;font-weight:600;letter-spacing:-0.01em;color:var(--text)}
+.title-block .subtitle{font-size:15px;color:var(--muted);margin-top:2px}
+.info-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:18px;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+.info-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.mode-switcher{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:0}
+.mode-btn{padding:10px 16px;font-size:16px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.mode-btn:hover{color:var(--text)}
+.mode-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.view{display:none}
+.view.active{display:block}
+
+.search-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.search-input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);outline:none;transition:border-color .15s}
+.search-input:focus{border-color:var(--accent)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:6px 14px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--muted);transition:all .15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;transition:all .15s;cursor:pointer;display:flex;flex-direction:column;min-height:160px;text-align:left;font-family:inherit;color:inherit;width:100%}
+.card:hover{border-color:var(--accent);box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.card-cat{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);font-weight:600;margin-bottom:6px}
+.card-title{font-size:18px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.3}
+.card-founder{font-size:14px;color:var(--muted);margin-bottom:10px}
+.card-short{font-size:15px;color:var(--text);line-height:1.5;flex:1}
+
+.overlay{position:fixed;inset:0;background:rgba(28,36,51,.45);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.overlay.active{display:flex}
+.modal{background:var(--card);border-radius:10px;max-width:780px;width:100%;padding:32px;box-shadow:var(--shadow-lg);position:relative}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;color:var(--muted);font-size:21px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--bg);color:var(--text)}
+.modal h2{font-size:25px;font-weight:600;color:var(--accent);letter-spacing:-0.01em;line-height:1.25;padding-right:40px}
+.modal-meta{font-size:15px;color:var(--muted);margin-top:8px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.modal-meta span{margin-right:14px}
+.section{margin-bottom:18px}
+.section h3{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);font-weight:700;margin-bottom:8px}
+.section p, .section li{font-size:16px;color:var(--text);line-height:1.6}
+.section ol, .section ul{padding-left:22px}
+.section ol li, .section ul li{margin-bottom:6px}
+.section.sources li{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:5px}
+
+.tag-filter-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:24px;padding-top:6px;border-top:1px dashed var(--line);padding-top:14px}
+.tag-filter-label{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;margin-top:7px;min-width:130px;flex-shrink:0}
+.tag-chips{margin-bottom:0;flex:1}
+.tag-chip{padding:5px 12px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--muted);transition:all .15s;cursor:pointer;font-family:inherit}
+.tag-chip:hover{border-color:var(--gold);color:var(--text)}
+.tag-chip.active{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+.tag-chip-clear{padding:5px 12px;font-size:13px;color:var(--muted);background:transparent;border:1px dashed var(--line);border-radius:14px;cursor:pointer;font-family:inherit;font-style:italic}
+.tag-chip-clear:hover{border-color:var(--bad,#b04848);color:var(--bad,#b04848)}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.card-tag{font-size:11px;background:#fdf6e7;color:#7a6328;border:1px solid #e8d4a8;padding:1px 8px;border-radius:10px;font-weight:500}
+.detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;margin-bottom:12px}
+.detail-tag{font-size:12px;background:#fdf6e7;color:#7a6328;border:1px solid #e8d4a8;padding:3px 10px;border-radius:11px;font-weight:500;cursor:help}
+.compare-suggestion-section{background:var(--accent-light);border:1px solid #c9d4ec;border-radius:8px;padding:14px 16px;margin-top:10px}
+.compare-suggestion-lead{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5;font-style:italic}
+.compare-suggestion-list{display:grid;gap:8px}
+.compare-suggestion{text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 14px;cursor:pointer;transition:all .15s;font-family:inherit;width:100%}
+.compare-suggestion:hover{background:#f0f4fb;border-left-color:var(--gold);transform:translateX(2px)}
+.compare-suggestion-vs{font-size:14px;color:var(--text);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.compare-suggestion-vs strong{color:var(--accent);font-weight:600}
+.compare-suggestion-arrow{color:var(--gold);font-size:18px;font-weight:700;flex-shrink:0}
+.compare-suggestion-q{font-size:13px;color:var(--muted);line-height:1.45;font-style:italic}
+.example-section{background:#f6f8fc;border-left:3px solid var(--gold);border-radius:6px;padding:14px 18px;margin-top:14px}
+.example-section h3{color:var(--gold) !important;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;font-weight:700}
+.example-section p{font-size:15px;line-height:1.6;color:var(--text);font-style:italic}
+.related-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.related-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--accent-light);color:var(--accent);border-radius:14px;font-size:14px;font-weight:500;cursor:pointer;border:1.5px solid var(--accent-light);transition:all .15s;line-height:1.2}
+.related-chip:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px)}
+.related-chip::after{content:"›";font-size:16px;font-weight:700;opacity:.7;margin-left:1px}
+.related-chip-cat{font-size:11px;text-transform:uppercase;letter-spacing:0.05em;opacity:.7;font-weight:600}
+.related-section{background:#f6f8fc;border:1px solid #c9d4ec;border-radius:8px;padding:14px 16px;margin-top:10px}
+.related-section .related-lead{font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.45;font-style:italic}
+.related-quick{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:14px}
+.related-quick-label{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.related-inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.related-inline-link{color:var(--accent);font-weight:600;cursor:pointer;background:none;border:none;padding:2px 6px;border-radius:4px;font-size:14px;font-family:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.related-inline-link:hover{background:var(--accent);color:#fff;text-decoration:none}
+.related-inline-sep{color:var(--muted);font-size:13px}
+
+.quiz-wrap{max-width:760px;margin:0 auto}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:15px;color:var(--muted)}
+.quiz-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.quiz-bar-fill{height:100%;background:var(--accent);transition:width .3s}
+.vignette{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
+.vignette-num{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);font-weight:700;margin-bottom:12px}
+.vignette-text{font-size:18px;line-height:1.6;color:var(--text);margin-bottom:24px}
+.vignette-options{display:flex;flex-direction:column;gap:10px}
+.vignette-option{padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;text-align:left;transition:all .15s;font-size:16px;line-height:1.4;cursor:pointer}
+.vignette-option:hover{border-color:var(--accent);background:var(--accent-light)}
+.vignette-option.correct{background:#e8f3eb;border-color:#5a9a6e;color:#1e4a2a;font-weight:600}
+.vignette-option.correct::before{content:"✓ ";color:#2f7a47;font-weight:700}
+.vignette-option.correct:hover{background:#dbeae0}
+.vignette-option.wrong{background:#f9eaea;border-color:#b56565;color:#5a1e1e}
+.vignette-option.wrong::before{content:"✗ ";color:#b04848;font-weight:700}
+.vignette-option.wrong:hover{background:#f3dada}
+.vignette-option.dim{background:var(--card);border-color:var(--line);color:var(--text);opacity:1}
+.vignette-option.dim:hover{border-color:var(--accent);background:var(--accent-light)}
+.vignette-option.viewed{box-shadow:0 0 0 3px rgba(184,154,74,.35);outline:none}
+.feedback-hint{font-size:13px;color:var(--muted);font-style:italic;margin-top:10px;line-height:1.45}
+.feedback-text{font-size:15px;line-height:1.6;color:var(--text);margin-top:8px}
+.feedback-method-label{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.5);padding:2px 9px;border-radius:10px;margin-left:6px;letter-spacing:0.01em}
+.feedback-method-link{margin-top:12px;font-size:14px;padding:8px 14px}
+
+.feedback{margin-top:20px;padding:18px;background:var(--accent-light);border-left:3px solid var(--accent);border-radius:6px;font-size:16px;line-height:1.6}
+.feedback strong{color:var(--accent)}
+.feedback.good{background:#e8f3eb;border-left-color:#5a9a6e}
+.feedback.good strong{color:#1e4a2a}
+.feedback.bad{background:#f9eaea;border-left-color:#b56565}
+.feedback.bad strong{color:#5a1e1e}
+.feedback.neutral{background:#f4f5f8;border-left-color:var(--muted)}
+.feedback.neutral strong{color:var(--text)}
+.quiz-nav{display:flex;justify-content:space-between;margin-top:24px;gap:12px}
+.btn{padding:10px 20px;border-radius:6px;font-size:16px;font-weight:500;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#23325c}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.quiz-summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:36px;text-align:center}
+.quiz-summary h2{font-size:28px;color:var(--accent);margin-bottom:8px}
+.quiz-score{font-size:48px;font-weight:700;color:var(--gold);margin:18px 0}
+.quiz-score-label{font-size:16px;color:var(--muted);margin-bottom:24px}
+
+.cat-eval{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 28px;margin-top:18px}
+.cat-eval h3{font-size:18px;color:var(--accent);margin-bottom:6px;font-weight:600}
+.cat-eval-lead{font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.cat-list{display:grid;gap:10px}
+.cat-row{display:grid;grid-template-columns:220px 1fr auto;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.cat-row--empty{grid-template-columns:220px 1fr}
+.cat-row--empty .cat-row-meta{justify-self:start;font-style:italic;color:var(--muted)}
+.cat-row-name{font-size:15px;font-weight:600;color:var(--text)}
+.cat-bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden;min-width:60px}
+.cat-bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cat-bar-fill.tier-good{background:#2f7a47}
+.cat-bar-fill.tier-mid{background:#b89a4a}
+.cat-bar-fill.tier-bad{background:#b04848}
+.cat-row-meta{font-size:13px;color:var(--muted);white-space:nowrap}
+.cat-row-meta .cat-pct{font-weight:700;color:var(--text);font-size:15px;margin-right:6px}
+@media(max-width:640px){
+  .cat-row{grid-template-columns:1fr}
+  .cat-row--empty{grid-template-columns:1fr}
+  .cat-row-meta{justify-self:start;white-space:normal}
+}
+.hist-list{display:grid;gap:6px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14px}
+.hist-date{color:var(--muted)}
+.hist-score{font-weight:600}
+.hist-score--good{color:#2f7a47}
+.hist-score--mid{color:#b89a4a}
+.hist-score--bad{color:#b04848}
+
+.compare-pairs{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:22px}
+.compare-pairs h3{font-size:18px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.compare-pairs-lead{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.compare-pairs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.compare-pair{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;transition:all .15s}
+.compare-pair:hover{border-color:var(--accent);background:var(--accent-light)}
+.compare-pair-names{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.35}
+.compare-pair-vs{color:var(--gold);font-weight:700;margin:0 4px}
+.compare-pair-q{font-size:13px;color:var(--muted);line-height:1.45;font-style:italic}
+.compare-prompt{background:#fffaf0;border:1px solid #e8d4a8;border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin-bottom:18px;font-size:14px;line-height:1.55;color:var(--text)}
+.compare-prompt strong{color:var(--accent)}
+.compare-row{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.compare-select-wrap{flex:1;min-width:240px}
+.compare-select-wrap label{display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);font-weight:700;margin-bottom:6px}
+.compare-select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);outline:none}
+.compare-select:focus{border-color:var(--accent)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.compare-grid{grid-template-columns:1fr}}
+.compare-panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.compare-panel h3{font-size:19px;font-weight:600;color:var(--accent);margin-bottom:4px;line-height:1.3}
+.compare-panel .meta{font-size:14px;color:var(--muted);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.compare-section{margin-bottom:14px}
+.compare-section h4{font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);font-weight:700;margin-bottom:5px}
+.compare-section p, .compare-section li{font-size:15px;line-height:1.55}
+.compare-section ul, .compare-section ol{padding-left:20px}
+
+.lernpfad-wrap{max-width:780px;margin:0 auto}
+.lernpfad-progress{font-size:15px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lernpfad-progress .btn{padding:7px 14px;font-size:13px}
+.lernpfad-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;margin-bottom:18px}
+.lernpfad-cat{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);font-weight:700;margin-bottom:8px}
+.lernpfad-card h2{font-size:25px;color:var(--accent);margin-bottom:6px;line-height:1.25}
+.lernpfad-card .meta{font-size:15px;color:var(--muted);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.lernpfad-nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+
+.transition-card{background:linear-gradient(135deg,var(--accent) 0%,#1e2c52 100%);color:#fff;border-radius:10px;padding:36px;margin-bottom:18px;text-align:center}
+.transition-card .label{font-size:13px;text-transform:uppercase;letter-spacing:0.1em;opacity:0.8;margin-bottom:10px}
+.transition-card h2{font-size:25px;font-weight:600;margin-bottom:14px}
+.transition-card p{font-size:17px;line-height:1.6;opacity:0.9;max-width:520px;margin:0 auto;font-style:italic}
+
+.info-content h2{font-size:25px;color:var(--accent);margin-bottom:14px}
+.info-content h3{font-size:16px;color:var(--accent);margin-top:18px;margin-bottom:6px;text-transform:none;letter-spacing:0;font-weight:600}
+.info-content p{font-size:16px;line-height:1.6;margin-bottom:10px}
+.info-content ul{padding-left:20px;margin-bottom:10px}
+.info-content li{font-size:16px;line-height:1.55;margin-bottom:4px}
+.disclaimer{margin-top:18px;padding:16px;background:#fdf6e7;border-left:3px solid var(--gold);border-radius:6px;font-size:15px;line-height:1.55;color:#5a4a1e}
+.disclaimer strong{color:#3d3414}
+
+/* Selbsteinschaetzung im Lernpfad */
+.selbst-block{margin-top:22px;padding:18px 20px;background:var(--accent-light);border-radius:10px;border:1px solid #c9d4ec}
+.selbst-label{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px;line-height:1.45}
+.selbst-stance-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stance-btn{padding:9px 14px;font-size:14px;font-weight:600;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);transition:all .15s;cursor:pointer}
+.stance-btn:hover{border-color:var(--accent)}
+.stance-btn.stance-zutrau.active{background:#e7f1ea;border-color:#2f7a47;color:#1e4a2a}
+.stance-btn.stance-unsicher.active{background:#fdf3e1;border-color:#b89a4a;color:#5a4a1e}
+.stance-btn.stance-meide.active{background:#f9e6e6;border-color:#b04848;color:#5a1e1e}
+.selbst-note-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.selbst-note{width:100%;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;line-height:1.5;background:var(--card);color:var(--text);outline:none;resize:vertical}
+.selbst-note:focus{border-color:var(--accent)}
+.selbst-saved{font-size:12px;color:#2f7a47;font-style:italic;min-height:16px;margin-top:6px}
+
+/* Profil-View am Ende des Lernpfads */
+.profile-view{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;margin-bottom:18px}
+.profile-head{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.profile-head h2{font-size:28px;color:var(--accent);margin:8px 0 6px;line-height:1.2}
+.profile-lead{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:18px}
+.profile-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.profile-stat{flex:1;min-width:110px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.profile-stat-num{font-size:23px;font-weight:700;color:var(--accent);line-height:1}
+.profile-stat-lbl{font-size:12px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.05em}
+.profile-group{margin-bottom:22px}
+.profile-group h3{font-size:18px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.profile-count{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);font-weight:500}
+.profile-group--zutrau h3{color:#2f7a47}
+.profile-group--unsicher h3{color:#b89a4a}
+.profile-group--meide h3{color:#b04848}
+.profile-group--offen h3{color:var(--muted)}
+.profile-list{display:grid;gap:8px}
+.profile-item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.profile-group--zutrau .profile-item{border-left:3px solid #2f7a47}
+.profile-group--unsicher .profile-item{border-left:3px solid #b89a4a}
+.profile-group--meide .profile-item{border-left:3px solid #b04848}
+.profile-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.profile-item-link{font-size:15px;font-weight:600;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;text-align:left}
+.profile-item-link:hover{text-decoration:underline}
+.profile-item-cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
+.profile-item-note{font-size:13px;color:var(--text);line-height:1.5;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-style:italic;white-space:pre-wrap}
+.profile-empty{font-size:13px;color:var(--muted);font-style:italic;padding:6px 0}
+.profile-notes-block{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.profile-notes-block h3{font-size:18px;font-weight:600;color:var(--accent);margin-bottom:12px}
+.profile-note-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.profile-note-card--zutrau{border-left:3px solid #2f7a47}
+.profile-note-card--unsicher{border-left:3px solid #b89a4a}
+.profile-note-card--meide{border-left:3px solid #b04848}
+.profile-note-head{font-size:14px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.profile-note-cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
+.profile-note-stance{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;padding:2px 8px;border-radius:999px}
+.profile-note-stance--zutrau{background:#e7f1ea;color:#2f7a47}
+.profile-note-stance--unsicher{background:#fdf3e1;color:#5a4a1e}
+.profile-note-stance--meide{background:#f9e6e6;color:#5a1e1e}
+.profile-note-body{font-size:14px;line-height:1.55;color:var(--text);white-space:pre-wrap}
+.profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* Glossar-Tooltip im Methoden-Detail */
+.glossary-term{border-bottom:1px dotted var(--gold);cursor:help;color:inherit;background:transparent;padding:0 1px;border-radius:2px;transition:background .12s}
+.glossary-term:hover,.glossary-term:focus{background:#fdf3e1;outline:none}
+.glossary-popover{position:absolute;z-index:10000;max-width:340px;background:#1c2433;color:#f4f5f8;padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:auto}
+.glossary-popover-term{font-weight:700;color:#f6d68a;font-size:14px;margin-bottom:4px;display:block}
+.glossary-popover-link{display:inline-block;margin-top:8px;font-size:12px;color:#a8c2ee;text-decoration:underline;cursor:pointer;background:none;border:none;padding:0}
+.glossary-popover-link:hover{color:#fff}
+
+/* Glossar-Modus */
+.glossar-wrap{max-width:900px;margin:0 auto}
+.glossar-title{font-size:25px;color:var(--accent);margin-bottom:6px;font-weight:600}
+.glossar-lead{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:18px}
+.glossar-list{display:grid;gap:12px}
+.glossar-entry{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:16px 20px;scroll-margin-top:80px}
+.glossar-entry-term{font-size:17px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.glossar-entry-aka{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:6px}
+.glossar-entry-def{font-size:14px;line-height:1.55;color:var(--text)}
+.glossar-empty{color:var(--muted);font-style:italic;padding:20px;text-align:center}
+.glossar-entry.highlight{background:#fffaf0;border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,154,74,.25)}
+
+@media print{
+  .topbar,.mode-switcher,.lernpfad-nav,.lernpfad-progress,.profile-actions{display:none !important}
+  .profile-view{border:none;padding:0}
+  .app{padding:0;max-width:none}
+}
+
+@media(max-width:600px){
+  .app{padding:0 14px 40px}
+  .modal{padding:22px}
+  .vignette,.lernpfad-card,.compare-panel,.transition-card{padding:22px}
+  .title-block h1{font-size:19px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Direkt zum Hauptinhalt</a>
+<div class="app">
+
+<header class="topbar" role="banner">
+  <div class="topbar-row">
+    <div class="logo" aria-hidden="true">MK</div>
+    <div class="title-block">
+      <h1>Methodenkoffer Schulsozialarbeit</h1>
+      <div class="subtitle">Lerninstrument für Studierende der Sozialen Arbeit</div>
+    </div>
+    <button class="info-btn" id="infoBtn" type="button" aria-label="Informationen zum Methodenkoffer öffnen" title="Informationen">?</button>
+  </div>
+  <nav class="mode-switcher" id="modeSwitcher" role="tablist" aria-label="Ansichts-Modus auswählen">
+    <button class="mode-btn active" data-mode="nachschlagen" type="button" role="tab" aria-selected="true" aria-controls="view-nachschlagen" id="tab-nachschlagen">Nachschlagen</button>
+    <button class="mode-btn" data-mode="quiz" type="button" role="tab" aria-selected="false" aria-controls="view-quiz" id="tab-quiz" tabindex="-1">Quiz</button>
+    <button class="mode-btn" data-mode="vergleichen" type="button" role="tab" aria-selected="false" aria-controls="view-vergleichen" id="tab-vergleichen" tabindex="-1">Vergleichen</button>
+    <button class="mode-btn" data-mode="lernpfad" type="button" role="tab" aria-selected="false" aria-controls="view-lernpfad" id="tab-lernpfad" tabindex="-1">Lernpfad</button>
+    <button class="mode-btn" data-mode="glossar" type="button" role="tab" aria-selected="false" aria-controls="view-glossar" id="tab-glossar" tabindex="-1">Glossar</button>
+  </nav>
+</header>
+
+<main id="mainContent" tabindex="-1">
+
+<section class="view active" id="view-nachschlagen" role="tabpanel" aria-labelledby="tab-nachschlagen">
+  <div class="search-row">
+    <label for="searchInput" class="sr-only">Methode suchen</label>
+    <input type="text" class="search-input" id="searchInput" placeholder="Methode suchen (Name, Begründer, Schlagwort) ..." aria-label="Methode suchen — Name, Begründer:in oder Schlagwort eingeben">
+  </div>
+  <div class="chips" id="categoryChips"></div>
+  <div class="tag-filter-row">
+    <div class="tag-filter-label">Querschnitts-Tags</div>
+    <div class="chips tag-chips" id="tagChips"></div>
+  </div>
+  <div class="grid" id="methodGrid"></div>
+</section>
+
+<section class="view" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+  <div class="quiz-wrap" id="quizWrap"></div>
+</section>
+
+<section class="view" id="view-vergleichen" role="tabpanel" aria-labelledby="tab-vergleichen" hidden>
+  <div class="compare-pairs">
+    <h3>Empfohlene Vergleichspaare</h3>
+    <p class="compare-pairs-lead">Methodische Verwechslungen, die in Klausuren häufig schiefgehen. Klick auf ein Paar lädt beide Methoden direkt in den Vergleich.</p>
+    <div class="compare-pairs-list" id="comparePairsList"></div>
+  </div>
+  <div class="compare-row">
+    <div class="compare-select-wrap">
+      <label>Methode A</label>
+      <select class="compare-select" id="compareA"></select>
+    </div>
+    <div class="compare-select-wrap">
+      <label>Methode B</label>
+      <select class="compare-select" id="compareB"></select>
+    </div>
+  </div>
+  <div id="comparePromptBox"></div>
+  <div class="compare-grid" id="compareGrid"></div>
+</section>
+
+<section class="view" id="view-lernpfad" role="tabpanel" aria-labelledby="tab-lernpfad" hidden>
+  <div class="lernpfad-wrap" id="lernpfadWrap"></div>
+</section>
+
+<section class="view" id="view-glossar" role="tabpanel" aria-labelledby="tab-glossar" hidden>
+  <div class="glossar-wrap">
+    <h2 class="glossar-title">Fachbegriffs-Glossar</h2>
+    <p class="glossar-lead">Begriffe, die in den Methodenkarten vorkommen und im Studium häufig zum ersten Mal begegnen. In den Methoden-Detailansichten sind sie zusätzlich unterstrichen markiert — Hover oder Klick zeigt die Kurzdefinition direkt im Lesefluss.</p>
+    <div class="search-row">
+      <label for="glossarSearch" class="sr-only">Begriff im Glossar suchen</label>
+      <input type="text" class="search-input" id="glossarSearch" placeholder="Begriff suchen ..." aria-label="Begriff im Glossar suchen">
+    </div>
+    <div class="glossar-list" id="glossarList"></div>
+  </div>
+</section>
+
+</main>
+
+</div>
+
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+  <div class="modal" id="detailModal" tabindex="-1"></div>
+</div>
+
+<div class="overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle" aria-hidden="true">
+  <div class="modal info-content" tabindex="-1">
+    <button class="modal-close" id="infoClose" type="button" aria-label="Informationen schließen">&times;</button>
+    <h2 id="infoTitle">Über den Methodenkoffer</h2>
+    <p>Der Methodenkoffer Schulsozialarbeit ist ein Lerninstrument für Studierende der Sozialen Arbeit. Er versammelt 25 zentrale Methoden, Konzepte und Verfahren, die in der Schulsozialarbeit relevant sind, und macht sie über vier Zugangsweisen erschließbar.</p>
+
+    <h3>Die vier Modi</h3>
+    <ul>
+      <li><strong>Nachschlagen</strong> &mdash; Filter- und Suchfunktion. Jede Methode wird mit Theorie, Anwendung, Voraussetzungen, Schritten, Stärken, Grenzen und Quellen dargestellt.</li>
+      <li><strong>Quiz</strong> &mdash; 12 Fallvignetten zur Prüfung der Methodenwahl. Mit Begründung und theoretischer Verankerung im Feedback.</li>
+      <li><strong>Vergleichen</strong> &mdash; Zwei Methoden parallel betrachten. Hilfreich für Prüfungsvorbereitung und Methodenwahl.</li>
+      <li><strong>Lernpfad</strong> &mdash; Sequenzieller Durchgang durch alle 25 Methoden, gruppiert nach Kategorie, mit Reflexionsimpulsen zwischen den Bereichen.</li>
+    </ul>
+
+    <div class="disclaimer">
+      <strong>Disclaimer.</strong> Dieser Methodenkoffer ist ein Lerninstrument für Studierende und ersetzt KEIN Lehrbuch (z. B. Speck, Stüwe, Olk/Bathke/Hartnuß), KEINE Supervision und KEIN Verfahren nach &sect; 8a SGB VIII. Die Methodendarstellungen sind verdichtet; bitte Originalquellen konsultieren. Bei Quellenangaben ist die Aktualität eigenständig zu prüfen &mdash; Auflagen und Verlage können wechseln. Für professionelles Handeln ist die institutionelle Einbettung (Trägerstandards, Schulkonzept, kollegiale Beratung) unverzichtbar.
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id: "beratung", label: "Beratung & Gesprächsführung" },
+  { id: "konflikt", label: "Konflikt & Mediation" },
+  { id: "klasse", label: "Klasse & Gruppe" },
+  { id: "diagnostik", label: "Diagnostik & Hilfeplanung" },
+  { id: "krise", label: "Krisenintervention" },
+  { id: "querschnitt", label: "Querschnittskonzepte" }
+];
+
+// Querschnitts-Tags: Eigenschaften, die quer zur Kategorisierung liegen
+const TAGS = [
+  { id: "evidenzbasiert",         label: "evidenzbasiert",          hint: "Wirksamkeit empirisch belegt (RCT-Studien o. Ä.)" },
+  { id: "praeventiv",             label: "präventiv",          hint: "Langfristig vorbeugend, vor Problemfall" },
+  { id: "interventiv",            label: "interventiv",             hint: "Akut, im konkreten Fall einsetzbar" },
+  { id: "diagnostisch",           label: "diagnostisch",            hint: "Erfasst Strukturen/Bedarfe, bevor gehandelt wird" },
+  { id: "programmatisch",         label: "programmatisch",          hint: "Manualisiert, mehrere Sitzungen, strukturiert" },
+  { id: "haltungsbezogen",        label: "haltungsbezogen",         hint: "Grundhaltung oder Konzept, kein festes Verfahren" },
+  { id: "verfahrensorientiert",   label: "verfahrensorientiert",    hint: "Klar strukturiertes Verfahren mit Phasen" },
+  { id: "ressourcenorientiert",   label: "ressourcenorientiert",    hint: "Setzt auf Stärken statt Defizite" },
+  { id: "konfrontativ",           label: "konfrontativ",            hint: "Direkte Konfrontation als Wirkprinzip" },
+  { id: "gruppenbezogen",         label: "gruppenbezogen",          hint: "Klassen-/Gruppenarbeit, nicht Einzelfall" },
+  { id: "einzelfallbezogen",      label: "einzelfallbezogen",       hint: "Einzelberatung, individuelle Begleitung" },
+  { id: "trauma-sensibel",        label: "trauma-sensibel",         hint: "Trauma-informiert, sicherheitsorientiert" },
+  { id: "gesetzlich-verbindlich", label: "gesetzlich verbindlich",  hint: "Gesetzlicher Rahmen, Pflichtverfahren" }
+];
+
+function getTag(id) { return TAGS.find(t => t.id === id); }
+function getTagLabel(id) { const t = getTag(id); return t ? t.label : id; }
+
+const METHODS = [
+  {
+    id: "rogers",
+    category: "beratung",
+    name: "Personenzentrierte Gesprächsführung",
+    founder: "Carl R. Rogers (1902–1987)",
+    year: "1942",
+    tags: ["haltungsbezogen", "einzelfallbezogen", "ressourcenorientiert"],
+    short: `Drei Grundhaltungen — Empathie, bedingungslose positive Wertschätzung, Echtheit (Kongruenz) — als Voraussetzung jeder helfenden Beziehung.`,
+    theory: `Humanistische Psychologie. Annahme einer Selbstaktualisierungstendenz, die unter den richtigen Beziehungsbedingungen wieder zugänglich wird. Klient:in trägt die Lösung in sich, Fachkraft schafft den Raum.`,
+    application: `Einzelberatung von Schüler:innen, Krisenerstkontakt, Elterngespräche; überall, wo Vertrauen die Voraussetzung für Bearbeitung ist.`,
+    example: `Lukas (15) kommt seit zwei Monaten regelmäßig in die Schulsozialarbeit, sagt aber kaum etwas. Statt nach Themen zu fragen, hören Sie zu, spiegeln, was er sagt, und halten seine Schweigephasen aus, ohne zu drängen. In der achten Sitzung beginnt er von sich aus über die Trennung der Eltern zu sprechen — weil er gemerkt hat, dass er hier nicht bewertet wird. Genau diese Beziehungsqualität schafft den Raum, in dem Selbstklärung möglich wird.`,
+    prerequisites: `Selbstreflexionsbereitschaft der Fachkraft, ausreichend Zeit, geschützter Raum, Verzicht auf direktive Lösungsangebote.`,
+    steps: [
+      `Empathisches Verstehen — die innere Welt des Gegenübers nachvollziehen, ohne zu bewerten`,
+      `Bedingungslose positive Wertschätzung — den Menschen unabhängig vom Verhalten annehmen`,
+      `Echtheit / Kongruenz — als Fachkraft transparent und stimmig bleiben`,
+      `Aktives Zuhören und verbalisierende Reflexion (Spiegeln des Gehörten)`,
+      `Den Klärungsprozess der Klient:in selbst gestalten lassen, nicht vorwegnehmen`
+    ],
+    strengths: `Anerkanntes Fundament jeder Beratungsarbeit. Wirkt vertrauensbildend und entlastend, fördert Selbstklärung.`,
+    limitations: `Bei akuten Krisen, Verhaltensproblemen mit Schutzauftrag oder klar strukturierten Veränderungsanliegen oft zu offen — bedarf ergänzender Methoden.`,
+    sources: [
+      `Rogers, C. R. (1942/1972). Die nicht-direktive Beratung. Kindler.`,
+      `Weinberger, S. (2013). Klientenzentrierte Gesprächsführung. 14. Aufl. Beltz Juventa.`,
+      `Sachse, R. (2016). Personzentrierte Gesprächspsychotherapie. Hogrefe.`
+    ],
+    related: ["gewaltfreie-kommunikation", "motivierende-gespraechsfuehrung", "klaerungsorientierte-beratung"]
+  },
+  {
+    id: "systemisch",
+    category: "beratung",
+    name: "Systemische / Lösungsorientierte Beratung",
+    founder: "Steve de Shazer & Insoo Kim Berg; im DACH: Günther Bamberger",
+    year: "1980er (BFTC Milwaukee)",
+    tags: ["einzelfallbezogen", "ressourcenorientiert"],
+    short: `Fokus auf Ressourcen, Ausnahmen vom Problem und konkrete kleine Schritte zur Lösung — nicht auf Ursachen-Analyse.`,
+    theory: `Konstruktivistische Annahme: Wirklichkeit wird gemeinsam erzeugt; Veränderung beginnt mit dem ersten kleinen Schritt; das System, nicht das Individuum, ist der Bezugspunkt.`,
+    application: `Schüler:innen-Einzelberatung bei Verhaltens- oder Lernschwierigkeiten, Familienberatung, Hilfeplanung, Teamberatung.`,
+    example: `Mira (12) verweigert seit Wochen den Schulbesuch. Statt nach Ursachen zu graben, fragen Sie nach Ausnahmen: „An welchem Tag der letzten zwei Wochen war es weniger schlimm?“ Sie identifiziert den Sportunterricht. Die Wunderfrage führt zu kleinen, machbaren Schritten: erst nur zum Sport kommen, dann eine zusätzliche Stunde. Skalierungsfragen begleiten den Prozess — und nach drei Wochen ist Mira wieder fünf Stunden in der Schule.`,
+    prerequisites: `Bereitschaft, vom Problem zur Lösung zu wechseln; Annahme, dass Klient:in Expert:in für die eigene Situation ist.`,
+    steps: [
+      `Auftragsklärung — wer will was von wem?`,
+      `Ressourcen- und Ausnahmenfragen — wann ist das Problem nicht oder weniger da?`,
+      `Wunderfrage — wie sähe es ohne Problem aus?`,
+      `Skalierungsfragen — wo stehen Sie auf einer Skala 1–10?`,
+      `Erste konkrete Verhaltensänderung als Hausaufgabe vereinbaren`
+    ],
+    strengths: `Schnell wirksam, alltagstauglich, ressourcenorientiert. Vermeidet Pathologisierung.`,
+    limitations: `Komplexe Traumata oder Krisen brauchen ergänzende stabilisierende Verfahren; nicht für alle Klient:innen sofort zugänglich.`,
+    sources: [
+      `de Shazer, S. (1989). Wege der erfolgreichen Kurztherapie. Klett-Cotta.`,
+      `Bamberger, G. G. (2015). Lösungsorientierte Beratung. 5. Aufl. Beltz.`,
+      `von Schlippe, A. & Schweitzer, J. (2019). Lehrbuch der systemischen Therapie und Beratung. Vandenhoeck & Ruprecht.`
+    ],
+    related: ["motivierende-gespraechsfuehrung", "rogers", "empowerment"]
+  },
+  {
+    id: "motivierende-gespraechsfuehrung",
+    category: "beratung",
+    name: "Motivierende Gesprächsführung (MI)",
+    founder: "William R. Miller & Stephen Rollnick",
+    year: "1991",
+    tags: ["einzelfallbezogen", "evidenzbasiert", "ressourcenorientiert"],
+    short: `Klient:innen-zentrierte Gesprächsführung speziell für Veränderungsanliegen — Ambivalenz wird ernst genommen, nicht überwunden.`,
+    theory: `Verbindung humanistischer Grundhaltung (Rogers) mit dem Transtheoretischen Modell der Verhaltensänderung. Veränderungsmotivation entsteht aus dem Klienten selbst, nicht durch Belehrung.`,
+    application: `Suchtberatung, Verhaltensänderung bei Schüler:innen (Schulvermeidung, Mediennutzung), Elternberatung bei festgefahrenen Mustern.`,
+    example: `Jonas (16) sagt: „Ich weiß nicht, ob ich die Ausbildung anfangen soll.“ Statt einer Pro-Contra-Liste oder einer Belehrung fragen Sie offen: „Was würde dafür sprechen?“ und später: „Was wäre der Preis, wenn du es lässt?“ Die Argumente kommen aus ihm selbst — sein eigenes Sprechen erzeugt die Veränderungsbereitschaft. Am Ende skalieren Sie: „Wie wichtig ist dir das auf einer Skala von 1 bis 10?“`,
+    prerequisites: `Verzicht auf den „Korrekturreflex" (sofort Lösungen anbieten); Akzeptanz, dass Ambivalenz normal ist.`,
+    steps: [
+      `Engagement aufbauen — Beziehung vor Inhalt`,
+      `Fokus klären — worum soll es gehen?`,
+      `Veränderungsbereitschaft hervorrufen — eigene Argumente der Klient:in für Veränderung sammeln`,
+      `Planen — konkreten Schritt vereinbaren, wenn Bereitschaft da ist`,
+      `OARS-Techniken: Open questions, Affirmations, Reflective listening, Summarizing`
+    ],
+    strengths: `Empirisch sehr gut belegt (über 200 RCTs). Wirksam dort, wo Konfrontation versagt.`,
+    limitations: `Zeitintensiv; erfordert spezifische Schulung; weniger geeignet für akute Krisen oder Schutzauftrag-Konstellationen.`,
+    sources: [
+      `Miller, W. R. & Rollnick, S. (2015). Motivierende Gesprächsführung. 3. Aufl. Lambertus.`,
+      `Demmel, R. (2015). Motivational Interviewing in Action. Junfermann.`,
+      `Körkel, J. (2014). Motivierende Gesprächsführung in der Sozialen Arbeit. Lambertus.`
+    ],
+    related: ["rogers", "systemisch"]
+  },
+  {
+    id: "gewaltfreie-kommunikation",
+    category: "beratung",
+    name: "Gewaltfreie Kommunikation (GFK)",
+    founder: "Marshall B. Rosenberg (1934–2015)",
+    year: "1970er",
+    tags: ["haltungsbezogen", "einzelfallbezogen"],
+    short: `Vier-Schritt-Modell — Beobachtung, Gefühl, Bedürfnis, Bitte — zur deeskalierenden, beziehungserhaltenden Kommunikation.`,
+    theory: `Humanistische Grundlage; Annahme, dass aggressive Sprache Ausdruck unerfüllter Bedürfnisse ist. Trennung von Beobachtung und Bewertung als Schlüssel.`,
+    application: `Konfliktklärung mit Schüler:innen und Eltern, Kollegiale Kommunikation, Mediation, eigene Selbstklärung als Fachkraft.`,
+    example: `Eine Lehrkraft sagt im Gespräch zu Ihnen: „Der Junge ist faul.“ Sie übersetzen behutsam: „Du hast beobachtet, dass er die letzten drei Hausaufgaben nicht gemacht hat. Es macht dich ärgerlich, weil dir wichtig ist, dass alle die gleichen Anforderungen erfüllen. Wärst du bereit, mit ihm zu klären, was im Weg steht?“ Beobachtung — Gefühl — Bedürfnis — Bitte: Aus der Bewertung „faul“ wird ein bearbeitbares Anliegen.`,
+    prerequisites: `Übung in der Trennung von Beobachtung und Interpretation; Selbstreflexionsbereitschaft.`,
+    steps: [
+      `Beobachten ohne zu bewerten — was ist tatsächlich geschehen?`,
+      `Gefühle wahrnehmen und benennen — ohne dem anderen die Verantwortung zuzuschreiben`,
+      `Bedürfnis identifizieren — was steht dahinter?`,
+      `Konkrete, erfüllbare Bitte formulieren — nicht: Forderung`,
+      `Empathisch zuhören, wenn das Gegenüber spricht`
+    ],
+    strengths: `Stark deeskalierend, beziehungserhaltend. Ausgezeichnet für Mediation und Konfliktklärung.`,
+    limitations: `Wirkt mitunter formelhaft, wenn nur die Sprache übernommen wird ohne die Haltung.`,
+    sources: [
+      `Rosenberg, M. B. (2016). Gewaltfreie Kommunikation. 12. Aufl. Junfermann.`,
+      `Holler, I. (2010). Trainingsbuch Gewaltfreie Kommunikation. Junfermann.`,
+      `Pásztor, S. & Gens, K.-D. (2015). Mach doch was du willst. Junfermann.`
+    ],
+    related: ["rogers", "mediation", "klassenrat"]
+  },
+  {
+    id: "klaerungsorientierte-beratung",
+    category: "beratung",
+    name: "Klärungsorientierte Beratung",
+    founder: "Rainer Sachse",
+    year: "1990er–2000er",
+    tags: ["einzelfallbezogen", "ressourcenorientiert"],
+    short: `Strukturierte Vertiefung von Klient:innen-Aussagen, um Schemata und Motive sichtbar zu machen — Brücke zwischen Beratung und Therapie.`,
+    theory: `Integration personenzentrierter Tradition mit kognitiv-affektiven Schemamodellen. Der Klärungsprozess wird durch gezielte Vertiefungsfragen aktiv geführt.`,
+    application: `Beratung bei wiederkehrenden Verhaltensmustern, Selbstwertproblemen, Beziehungskonflikten — wo reines Spiegeln nicht ausreicht.`,
+    example: `Tom (17) sagt regelmäßig „Ich bin halt nichts wert.“ Statt zu beruhigen oder zu widersprechen, vertiefen Sie: „Was bedeutet das genau für dich? Wann fühlst du das besonders stark? Und was wäre, wenn das nicht stimmen würde?“ Schritt für Schritt wird ein Selbstabwertungs-Schema sichtbar. Erst im Schutzraum der Beziehung lässt sich das Schema benennen und schrittweise lockern — therapeutische Tiefe vermeiden Sie weiter durch klare Verweise.`,
+    prerequisites: `Vertiefte Beratungsausbildung; klare Trennung von Beratung und Therapie wahren.`,
+    steps: [
+      `Aktives Zuhören und Empathie als Basis (Rogers)`,
+      `Vertiefungsfragen zu Bedeutung und Motiv`,
+      `Schemata sichtbar machen — wiederkehrende Bedeutungen herausarbeiten`,
+      `Konfrontation mit dem eigenen Anteil im Schutzraum der Beziehung`,
+      `Verhaltensalternativen entwickeln, die das Schema nicht mehr bedienen`
+    ],
+    strengths: `Wirksam dort, wo personenzentriert allein zu offen bleibt; theoretisch fundiert.`,
+    limitations: `Erfordert vertiefte Ausbildung; kann ohne therapeutische Qualifikation Grenzen überschreiten.`,
+    sources: [
+      `Sachse, R. (2016). Klärungsorientierte Psychotherapie. Hogrefe.`,
+      `Sachse, R. (2014). Persönlichkeitsstörungen verstehen. Psychiatrie-Verlag.`,
+      `Sachse, R. & Langens, T. (2014). Klärungsprozesse in der Psychotherapie. Hogrefe.`
+    ],
+    related: ["rogers", "systemisch"]
+  },
+  {
+    id: "mediation",
+    category: "konflikt",
+    name: "Schulmediation / Streitschlichtung",
+    founder: "Kurt Faller, Wilfried Kerntke, Maria Wackmann; Ortrud Hagedorn",
+    year: "1990er",
+    tags: ["interventiv", "verfahrensorientiert"],
+    short: `Strukturiertes 5-Phasen-Verfahren der allparteilichen Konfliktklärung — auch als Peer-Mediation.`,
+    theory: `Konfliktklärung als Lerngelegenheit. Allparteilichkeit (nicht Neutralität) der Mediator:in. Lösung kommt von den Konfliktparteien selbst.`,
+    application: `Schüler:innen-Konflikte, Eltern-Lehrer-Konflikte, Konflikte im Kollegium. Peer-Mediation als Schulentwicklungs-Element.`,
+    example: `Mara und Jule (beide 13) streiten seit Wochen über einen geteilten Freundeskreis, beide kommen auf Vorschlag der Klassenleitung in die Mediation. In Phase 2 beschreiben beide getrennt, was passiert ist, ohne von der anderen unterbrochen zu werden. Phase 3 öffnet die dahinterliegenden Gefühle — Verlust, Ausgeschlossen-Sein. In Phase 5 vereinbaren sie zwei konkrete Regeln, die sie schriftlich festhalten — und ein Nachgespräch nach drei Wochen.`,
+    prerequisites: `Mediationsausbildung; Bereitschaft beider Konfliktparteien zur Teilnahme; geschützter Rahmen.`,
+    steps: [
+      `Phase 1: Eröffnung — Vertrauensbildung, Regeln, Auftragsklärung`,
+      `Phase 2: Sichtweisen darstellen — beide Seiten beschreiben getrennt`,
+      `Phase 3: Konflikterhellung — Hintergründe, Gefühle, Bedürfnisse`,
+      `Phase 4: Lösungssuche — Brainstorming gemeinsamer Optionen`,
+      `Phase 5: Vereinbarung — konkret, überprüfbar, schriftlich`
+    ],
+    strengths: `Etablierter Standard. Wirksam bei symmetrischen Konflikten zwischen Personen.`,
+    limitations: `NICHT geeignet bei Mobbing oder bei deutlicher Machtungleichheit (asymmetrische Konflikte) — dort No Blame Approach oder Farsta.`,
+    sources: [
+      `Faller, K., Kerntke, W. & Wackmann, M. (2014). Konflikte selber lösen. AOL-Verlag.`,
+      `Hagedorn, O. (2014). Konfliktlotsen. 7. Aufl. Klett.`,
+      `Jefferys-Duden, K. (2012). Das Streitschlichter-Programm. 8. Aufl. Beltz.`
+    ],
+    related: ["gewaltfreie-kommunikation", "no-blame-approach", "klassenrat"]
+  },
+  {
+    id: "no-blame-approach",
+    category: "konflikt",
+    name: "No Blame Approach",
+    founder: "Barbara Maines & George Robinson; im DACH: Heike Blum & Detlef Beck",
+    year: "1992 (UK) / 2000er (DACH)",
+    tags: ["interventiv", "verfahrensorientiert", "gruppenbezogen", "evidenzbasiert"],
+    short: `Mobbing-Intervention ohne Schuldzuweisung — eine Helfergruppe wird einberufen, die freiwillig nach Lösungen für die betroffene Person sucht.`,
+    theory: `Gruppendynamische Annahme: Mobbing ist ein Gruppenphänomen, das durch das Schaffen prosozialer Gruppen-Verantwortung aufgelöst werden kann — ohne Strafe und Beschämung.`,
+    application: `Mobbing in der Schule (Klasse 3 bis ca. Klasse 10). NICHT für sexualisierte Gewalt oder schwere Gewalttaten.`,
+    example: `Sara (12) wird seit Wochen aus dem Klassenchat ausgeschlossen, niemand setzt sich neben sie. Sie sprechen einzeln mit Sara, holen ihr schriftliches Einverständnis ein und berufen eine Helfergruppe aus sechs Mitschülerinnen — bewusst Mix aus Mitläuferinnen und Außenstehenden, keine direkten Anführerinnen. Sie übergeben Verantwortung ohne Vorwurf: „Sara geht es nicht gut. Ich brauche eure Hilfe. Was habt ihr für Ideen?“ Nach zwei Wochen hat sich die Dynamik gedreht — drei der sechs sitzen jetzt regelmäßig bei Sara.`,
+    prerequisites: `Schriftliche Einwilligung der betroffenen Person; ausreichend Zeit für drei aufeinanderfolgende Gespräche; Schulleitung im Boot.`,
+    steps: [
+      `Einzelgespräch mit der gemobbten Person — Hilfe anbieten, Verschwiegenheit garantieren`,
+      `Helfergruppe einberufen (6–8 Schüler:innen, KEINE expliziten „Täter:innen")`,
+      `Verantwortung übergeben: „Ich brauche eure Hilfe, X geht es schlecht." Kein Vorwurf, kein Schuldspruch`,
+      `Ideen sammeln, was die Helfergruppe konkret tun kann`,
+      `Nachgespräche nach 1–2 Wochen mit jeder Person einzeln`
+    ],
+    strengths: `Wirksam belegt in europäischen Studien. Umgeht den Boomerang-Effekt von Strafe. Stärkt prosoziale Verhaltensweisen in der Klasse.`,
+    limitations: `Nicht bei sexualisierter Gewalt oder körperlich schweren Übergriffen. Erfordert klare Schulkonzept-Einbettung.`,
+    sources: [
+      `Blum, H. & Beck, D. (2015). No Blame Approach. Mobbing-Intervention in der Schule. fairaend.`,
+      `Maines, B. & Robinson, G. (1991). The No Blame Approach. Lucky Duck Publishing.`,
+      `Jannan, M. (2010). Das Anti-Mobbing-Buch. 3. Aufl. Beltz.`
+    ],
+    related: ["farsta", "fairplayer", "klassenrat"]
+  },
+  {
+    id: "farsta",
+    category: "konflikt",
+    name: "Farsta-Methode",
+    founder: "Karl Ljungström (Schweden); im DACH: Sven Krüger",
+    year: "1980er (Schweden) / 2000er (DACH)",
+    tags: ["interventiv", "verfahrensorientiert", "konfrontativ"],
+    short: `Konfrontatives Mobbing-Interventions-Verfahren — Mobbende Schüler:innen werden einzeln und überraschend mit ihrem Verhalten konfrontiert.`,
+    theory: `Gruppendruck nutzen, indem die Solidarität der mobbenden Gruppe durch Einzelgespräche aufgebrochen wird. Klare Ansage, klare Konsequenzen, klare Nachverfolgung.`,
+    application: `Mittel- und schwere Mobbingfälle, wenn No Blame Approach nicht greift oder die Situation eskaliert.`,
+    example: `Ein Mobbing-Fall in der 8. Klasse eskaliert trotz No-Blame-Versuch; ein Schüler hat eine Verletzung erlitten. In Absprache mit Schulleitung und Trägerstandard führen Sie mit jedem der vier mobbenden Schüler einzeln und überraschend ein klar strukturiertes Gespräch: Verhalten benennen, Wirkung schildern, sofortige Verhaltensänderung erwarten, klare Konsequenzen ansagen. Nachgespräche nach einer und vier Wochen prüfen die Veränderung. Drei der vier ziehen mit, einer wird gemeinsam mit dem Jugendamt weitergeführt.`,
+    prerequisites: `Schulkonzept mit klarer Verfahrensbeschreibung; Schulleitung im Boot; vorbereitete Gesprächsstruktur.`,
+    steps: [
+      `Vorbereitung — Fakten sammeln, Gesprächspartner bestimmen, Reihenfolge festlegen`,
+      `Einzelgespräch mit jeder mobbenden Person — überraschend, ohne Vorankündigung`,
+      `Klare Ansage: Verhalten benennen, Auswirkungen schildern, Konsequenzen klar sagen`,
+      `Vereinbarung über sofortige Verhaltensänderung; klare Folgen bei Nichteinhaltung`,
+      `Nachgespräche nach 1 und 4 Wochen`
+    ],
+    strengths: `Wirksam bei eskalierten Fällen, wenn ressourcenorientierte Verfahren nicht greifen.`,
+    limitations: `Konfrontativ — birgt Risiko der Eskalation. Erfordert pädagogische Souveränität und institutionelle Rückendeckung. Umstritten bei jüngeren Kindern.`,
+    sources: [
+      `Krüger, S. (2009). Mobbing in der Schule. Borgmann.`,
+      `Ljungström, K. (1990). Mobbning i skolan. Schwedischer Originaltext.`,
+      `Taglieber, W. (2008). Berliner Anti-Mobbing-Fibel. SenBJW.`
+    ],
+    related: ["no-blame-approach", "fairplayer", "konfrontative-paedagogik"]
+  },
+  {
+    id: "konfrontative-paedagogik",
+    category: "konflikt",
+    name: "Konfrontative Pädagogik",
+    founder: "Jens Weidner; Rainer Gall (AAT)",
+    year: "1980er–1990er",
+    tags: ["interventiv", "konfrontativ", "programmatisch"],
+    short: `Direkte, akzeptierend-konfrontative Auseinandersetzung mit gewaltbereiten Jugendlichen — kombiniert Beziehungsangebot mit klarer Verhaltensansprache.`,
+    theory: `Bei verfestigter Gewaltbereitschaft reichen wertschätzende Verfahren allein nicht. Konfrontation mit dem eigenen Verhalten ist nötig — IM SCHUTZRAUM einer tragfähigen Beziehung.`,
+    application: `Anti-Aggressions-Training mit gewaltbereiten Jugendlichen, soziale Trainingskurse, Coolnesstraining. NICHT als Schul-Standardmethode.`,
+    example: `Im Anti-Aggressions-Training mit sechs gewaltbereiten Jugendlichen einer Maßnahme der Jugendgerichtshilfe gehen Sie in der vierten Sitzung in die Konfrontation: „Du hast einem Mitschüler die Nase gebrochen. Beschreibe, wie sich das für ihn angefühlt haben muss.“ Vor diesem Schritt steht der Beziehungsaufbau — die Konfrontation funktioniert nur, weil sie im Schutzraum geschieht. Im Schulkontext setzen Sie diese Methode nicht ein, sondern verweisen an spezialisierte Träger.`,
+    prerequisites: `Spezifische Ausbildung; institutioneller Rahmen; klare ethische Reflexion (Grenze zwischen Konfrontation und Demütigung).`,
+    steps: [
+      `Beziehungsaufbau und Akzeptanz der Person — vor jeder Konfrontation`,
+      `Konfrontation mit dem konkreten Verhalten — nicht mit der Person`,
+      `„Heißer Stuhl"-Methode in der Gruppe (umstritten)`,
+      `Empathietraining mit Opferperspektive (Opferskript)`,
+      `Vereinbarung über Verhaltensalternativen`
+    ],
+    strengths: `Wirksam bei spezifischer Zielgruppe gewaltbereiter Jugendlicher, wenn andere Methoden nicht greifen.`,
+    limitations: `Wissenschaftlich umstritten — Risiko der Re-Traumatisierung und Demütigung. Strenge Reflexion nötig. Nicht für jüngere Kinder, nicht ohne Spezialausbildung.`,
+    sources: [
+      `Weidner, J. (2017). Anti-Aggressivitäts-Training. 6. Aufl. Forum Verlag.`,
+      `Weidner, J. & Kilb, R. (2018). Konfrontative Pädagogik. 6. Aufl. Springer VS.`,
+      `Plewig, H.-J. (2010). Konfrontative Pädagogik. Kritisch-konstruktive Sichtweisen. Springer VS.`
+    ],
+    related: ["farsta", "fairplayer"]
+  },
+  {
+    id: "fairplayer",
+    category: "konflikt",
+    name: "fairplayer.manual",
+    founder: "Herbert Scheithauer & Team (FU Berlin)",
+    year: "2008",
+    tags: ["praeventiv", "programmatisch", "evidenzbasiert", "gruppenbezogen"],
+    short: `Evidenzbasiertes Programm zur Förderung sozialer Kompetenz und Mobbingprävention in Klasse 7–9 — 17 Sitzungen.`,
+    theory: `Multikomponenten-Ansatz: Empathieförderung, moralische Sensibilisierung, soziale Kompetenz, Mobbing-spezifische Prävention. Theoretische Basis u.a. Bandura, Bronfenbrenner.`,
+    application: `Klassen der Sekundarstufe I, primärpräventiv und mobbing-spezifisch.`,
+    example: `Eine 7. Klasse startet das fairplayer.manual mit zwei Doppelstunden pro Woche, über das gesamte Halbjahr. Modul 1 fördert Empathie über Rollenspiele zu Ausgrenzungs-Situationen. Modul 2 sensibilisiert moralisch: „Wer trägt welche Verantwortung in dieser Szene?“ Modul 3 stärkt Zivilcourage über konkrete Handlungs-Übungen. Begleitende Elternabende und Lehrkräfte-Coaching sichern den Transfer in den Alltag — die Wirkungen zeigen sich noch ein Jahr später in der Evaluation.`,
+    prerequisites: `Manual und Schulung; Zustimmung der Schulleitung; ca. 17 Doppelstunden Zeitumfang.`,
+    steps: [
+      `Modul 1: Soziale Kompetenz und Empathieförderung`,
+      `Modul 2: Moralische Sensibilisierung — Werte, Normen, Perspektivenübernahme`,
+      `Modul 3: Spezifische Mobbing-Intervention — Rollen erkennen, Zivilcourage stärken`,
+      `Begleitende Elternarbeit und Lehrkräfte-Coaching`,
+      `Evaluation am Programmende mit standardisierten Instrumenten`
+    ],
+    strengths: `Empirisch validiert (RCT-Studien). Strukturiert und manualisiert — gut implementierbar.`,
+    limitations: `Erheblicher Zeit- und Schulungsaufwand. Wirkungen vor allem im Trainingszeitraum belegt — Transfer braucht Begleitung.`,
+    sources: [
+      `Scheithauer, H. & Bull, H. D. (2010). fairplayer.manual. Hogrefe.`,
+      `Scheithauer, H. et al. (2012). Programm zur Mobbingprävention. Praxis der Kinderpsychologie und Kinderpsychiatrie 61(4).`,
+      `fairplayer e.V. (laufend). Aktuelle Evaluationen unter fairplayer.eu`
+    ],
+    related: ["no-blame-approach", "klassenrat", "soziale-kompetenz"]
+  },
+  {
+    id: "klassenrat",
+    category: "klasse",
+    name: "Klassenrat",
+    founder: "Célestin Freinet; im DACH: Friedrichs/Edding",
+    year: "1920er / 2000er deutsche Manualisierung",
+    tags: ["praeventiv", "gruppenbezogen"],
+    short: `Wöchentliches strukturiertes Gremium der Klasse zur Selbstverwaltung — Schüler:innen besprechen Anliegen, Konflikte, Planungen demokratisch.`,
+    theory: `Demokratiepädagogische Tradition. Verantwortungsübernahme durch echte Mitbestimmung. Klasse als demokratisches Übungsfeld.`,
+    application: `Grundschule bis Sekundarstufe II. Wöchentliche Sitzung von ca. 30–45 Minuten mit fester Struktur und rotierenden Rollen.`,
+    example: `Eine 5. Klasse führt wöchentlich freitags den Klassenrat ein. Rotierend übernehmen Schülerinnen die Rollen Moderatorin, Protokoll und Zeitwächterin. In Woche 4 wird ein Konflikt um die Pausenregeln eingebracht: Anliegen besprochen, Vorschläge gesammelt, gemeinsam abgestimmt. Die neuen Regeln werden zwei Wochen erprobt und im nächsten Klassenrat überprüft — die Klasse erlebt, dass Mitbestimmung Wirkung hat.`,
+    prerequisites: `Verbindlichkeit der Schulleitung; Klassenleitung mit Bereitschaft zur Machtteilung; mindestens ein Halbjahr zur Etablierung.`,
+    steps: [
+      `Eröffnung — Begrüßung, Tagesordnung sichten`,
+      `Positiv-Runde — was lief gut, was wird gelobt?`,
+      `Anliegen besprechen — eingegangene Punkte aus dem Klassenrats-Briefkasten`,
+      `Lösungsfindung — gemeinsam Vorschläge sammeln, abstimmen`,
+      `Beschlüsse protokollieren, Aufgaben verteilen`
+    ],
+    strengths: `Stärkt Demokratiekompetenz, Konfliktlösungskompetenz und Klassenklima nachhaltig. Etabliert in Standards der Schulentwicklung.`,
+    limitations: `Braucht Zeit zur Etablierung; ohne Verbindlichkeit der Lehrkräfte verpufft die Wirkung.`,
+    sources: [
+      `Friedrichs, B. (2014). Praxisbuch Klassenrat. 4. Aufl. Beltz.`,
+      `Edding, C. (2018). Klassenrat. In: Pädagogik 70(4).`,
+      `Hentig, H. v. (2013). Bildung. Ein Essay. Beltz.`
+    ],
+    related: ["fairplayer", "soziale-kompetenz", "gewaltfreie-kommunikation"]
+  },
+  {
+    id: "soziale-kompetenz",
+    category: "klasse",
+    name: "Soziales Kompetenztraining (GSK / VIA)",
+    founder: "Franz & Ulrike Petermann; Hinsch & Pfingsten",
+    year: "1990er–2000er",
+    tags: ["programmatisch", "evidenzbasiert", "praeventiv", "gruppenbezogen"],
+    short: `Manualisiertes Training zur Förderung sozialer Fertigkeiten — Selbstsicherheit, Beziehungsgestaltung, Umgang mit Konflikten.`,
+    theory: `Lerntheoretischer Ansatz (Verhaltenstherapie). Soziale Kompetenz als trainierbare Verhaltenskompetenz, Modelllernen und Verstärkung als Wirkmechanismen.`,
+    application: `Kinder und Jugendliche mit Verhaltensauffälligkeiten, schüchterne oder sozial unsichere Schüler:innen. Einzeln oder in Kleingruppen, oft 8–15 Sitzungen.`,
+    example: `Lara (11) ist sozial unsicher, traut sich nicht zu sprechen, bleibt in Pausen allein. Sie integrieren sie in eine GSK-Kleingruppe mit fünf weiteren Schülerinnen und üben über acht Wochen in Rollenspielen mit Videofeedback: jemanden ansprechen, „Nein“ sagen, Kontakt aufnehmen. Hausaufgaben verankern den Transfer in den Alltag. Am Ende meldet die Klassenleitung: Lara meldet sich, hat eine Banknachbarin, lacht in der Pause.`,
+    prerequisites: `Manual und Schulung; geschützte Gruppensetting; Bereitschaft der Beteiligten zur regelmäßigen Teilnahme.`,
+    steps: [
+      `Diagnostik — welche sozialen Fertigkeiten fehlen oder sind unsicher?`,
+      `Vermittlung von Verhaltensregeln und Modellen (Rollenspiele, Videofeedback)`,
+      `Übung in geschützter Gruppensituation`,
+      `Transfer in Alltagssituationen — Hausaufgaben, Verhaltensprotokolle`,
+      `Evaluation und Verstärkungs-System`
+    ],
+    strengths: `Empirisch belegt. Strukturiert, gut implementierbar. Wirksam bei spezifischen Zielgruppen.`,
+    limitations: `Wirkungen brauchen Transferarbeit; Manual-Training kann ohne Beziehungsarbeit mechanisch wirken.`,
+    sources: [
+      `Petermann, F. & Petermann, U. (2017). Training mit aggressiven Kindern. 13. Aufl. Beltz.`,
+      `Petermann, U. & Petermann, F. (2015). Training mit sozial unsicheren Kindern. 11. Aufl. Beltz.`,
+      `Hinsch, R. & Pfingsten, U. (2015). Gruppentraining sozialer Kompetenzen GSK. 6. Aufl. Beltz.`
+    ],
+    related: ["fairplayer", "klassenrat"]
+  },
+  {
+    id: "soziometrie",
+    category: "klasse",
+    name: "Klassenklima-Diagnostik / Soziometrie",
+    founder: "Jacob Levy Moreno; LASSO: Lehrl/Eckert; LFSK: Eder",
+    year: "1934 (Moreno) / 1990er–2000er deutsche Instrumente",
+    tags: ["diagnostisch", "gruppenbezogen"],
+    short: `Strukturierte Erfassung der sozialen Beziehungen und des Wohlbefindens in der Klasse — als Grundlage gezielter Interventionen.`,
+    theory: `Soziometrie nach Moreno: Beziehungen in Gruppen sind sichtbar machbar und veränderbar. Klassenklima beeinflusst Lernen, Wohlbefinden, Verhaltensauffälligkeiten.`,
+    application: `Grundlage für gezielte Klassen-Interventionen. Diagnostik bei Mobbing-Verdacht. Evaluation von Schulentwicklungs-Maßnahmen.`,
+    example: `Die Klassenleitung einer 8. Klasse berichtet von einem schwer fassbaren „schlechten Klima“ — Tuschelei, Subgruppen, einzelne Außenseiterinnen. Sie führen mit Einverständnis der Sorgeberechtigten den LFSK 4–8 durch. Die Auswertung zeigt: eine Mitschülerin ist sozial isoliert, drei Schüler dominieren mit informeller Macht, das allgemeine Wohlbefinden ist deutlich unter dem Schulmittel. Auf dieser Grundlage planen Sie gezielte Klassenrat-Themen und ein vertrauliches Vier-Augen-Gespräch mit der isolierten Schülerin.`,
+    prerequisites: `Datenschutzkonforme Durchführung; Einverständnis der Sorgeberechtigten; sensible Auswertung.`,
+    steps: [
+      `Auswahl des Instruments (Soziogramm, LASSO, LFSK 4–8)`,
+      `Information und Einverständnis einholen`,
+      `Erhebung in der Klasse — anonym oder pseudonymisiert`,
+      `Auswertung — soziale Strukturen, Außenseiter:innen, Wohlbefindens-Indikatoren`,
+      `Rückmeldung an Klassenleitung; gezielte Interventionsplanung`
+    ],
+    strengths: `Macht unsichtbare Strukturen sichtbar. Grundlage für evidenzbasierte Interventionen statt Bauchgefühl.`,
+    limitations: `Erfordert sensible Handhabung — Daten dürfen nicht stigmatisieren. Datenschutzfragen klären.`,
+    sources: [
+      `Moreno, J. L. (1934/1996). Die Grundlagen der Soziometrie. 4. Aufl. Westdeutscher Verlag.`,
+      `Eder, F. (2006). Linzer Fragebogen zum Schul- und Klassenklima (LFSK 4–8). Hogrefe.`,
+      `Schubarth, W. (2019). Gewalt und Mobbing an Schulen. 3. Aufl. Kohlhammer.`
+    ],
+    related: ["fairplayer", "klassenrat"]
+  },
+  {
+    id: "genogramm",
+    category: "diagnostik",
+    name: "Genogrammarbeit",
+    founder: "Monica McGoldrick & Randy Gerson",
+    year: "1985",
+    tags: ["diagnostisch", "einzelfallbezogen", "ressourcenorientiert"],
+    short: `Visualisierung familialer Strukturen und Beziehungsdynamiken über drei Generationen — als Diagnose- und Reflexionsinstrument.`,
+    theory: `Systemische Tradition. Familienmuster wiederholen sich oft transgenerational; Sichtbarmachung schafft Reflexionsraum und neue Handlungsoptionen.`,
+    application: `Familienberatung, Hilfeplanung, biografische Selbstreflexion (auch in der Ausbildung).`,
+    example: `Mira (13) lebt in einer Patchworkfamilie mit Halbgeschwistern bei beiden Elternteilen. Im Beratungsgespräch verlieren Sie und Mira beide den Überblick. Sie zeichnen gemeinsam ein Genogramm über drei Generationen — Symbole nach McGoldrick/Gerson, wichtige Lebensereignisse, Beziehungsqualitäten. Mira sieht zum ersten Mal, dass sie zwischen vier verschiedenen Familienlogiken pendelt — und beginnt, ihre eigene Verortung darin zu beschreiben.`,
+    prerequisites: `Vertrauen in der Beratungsbeziehung; ausreichend Zeit (1–2 Termine); systemische Grundkenntnisse.`,
+    steps: [
+      `Symbolik erklären (Quadrate für Männer, Kreise für Frauen, Linien-Typen für Beziehungen)`,
+      `Drei Generationen aufzeichnen — Klient:in, Eltern, Großeltern`,
+      `Wichtige Lebensereignisse ergänzen (Geburten, Trennungen, Tod, Krankheit, Migration)`,
+      `Beziehungsqualitäten markieren (eng, distanziert, konfliktreich)`,
+      `Gemeinsam Muster identifizieren und reflektieren`
+    ],
+    strengths: `Mächtiges visuelles Werkzeug. Schafft Übersicht über komplexe Familiensysteme.`,
+    limitations: `Kann emotional aufwühlend sein — sensible Begleitung nötig. Nicht in oberflächlicher Beratung einsetzen.`,
+    sources: [
+      `McGoldrick, M., Gerson, R. & Petry, S. (2009). Genogramme in der Familienberatung. 4. Aufl. Huber.`,
+      `Hildenbrand, B. (2005). Einführung in die Genogrammarbeit. Carl-Auer.`,
+      `Schweitzer, J. & von Schlippe, A. (2016). Lehrbuch der systemischen Therapie und Beratung II. Vandenhoeck & Ruprecht.`
+    ],
+    related: ["systemisch", "biografiearbeit"]
+  },
+  {
+    id: "case-management",
+    category: "diagnostik",
+    name: "Case Management",
+    founder: "Wolf Rainer Wendt (DACH); US-Original 1970er",
+    year: "1990er deutsche Etablierung",
+    tags: ["verfahrensorientiert", "einzelfallbezogen"],
+    short: `Strukturierter Hilfeplanungs-Prozess für komplexe Fälle mit mehreren Hilfesystemen — Koordination, Vereinbarung, Überprüfung.`,
+    theory: `Pragmatische Strukturierung sozialer Hilfen. Sechs-Schritt-Logik: Engagement, Assessment, Hilfeplanung, Intervention, Monitoring, Evaluation.`,
+    application: `Komplexe Fälle in der Schulsozialarbeit mit mehreren beteiligten Diensten (Jugendamt, KJP, Schule, Eltern). Bei Hilfeplangesprächen § 36 SGB VIII.`,
+    example: `Jakob (14) ist Schulvermeider mit Verdacht auf Cannabiskonsum, alleinerziehende Mutter überfordert, Jugendamt bereits involviert, Klassenleitung verunsichert. Sie strukturieren als Schulsozialarbeit den Hilfeplangesprächs-Prozess: Assessment der Bedarfe, Hilfeplanung mit allen Beteiligten in einer schriftlich festgehaltenen Vereinbarung, klare Zuständigkeiten, monatliches Monitoring. So vermeiden Sie das Verantwortungs-Pingpong und schaffen Verbindlichkeit.`,
+    prerequisites: `Auftragsklärung; klare Zuständigkeiten; ausreichend Zeit für Koordination; dokumentationsfähige Strukturen.`,
+    steps: [
+      `Engagement / Erstkontakt — Zugang aufbauen, Auftrag klären`,
+      `Assessment — Bedarf, Ressourcen, Risikofaktoren`,
+      `Hilfeplanung — Ziele, Maßnahmen, Verantwortlichkeiten konkret vereinbaren`,
+      `Intervention — koordinierte Umsetzung`,
+      `Monitoring — laufende Überprüfung`,
+      `Evaluation — Wirksamkeit prüfen, Hilfeplan fortschreiben oder beenden`
+    ],
+    strengths: `Schafft Übersicht in komplexen Hilfesystemen. Stärkt Selbstwirksamkeit und Mitbestimmung.`,
+    limitations: `Hoher Dokumentations- und Koordinationsaufwand. Wirkt mitunter bürokratisch — Beziehungsarbeit nicht vergessen.`,
+    sources: [
+      `Wendt, W. R. (2018). Case Management im Sozial- und Gesundheitswesen. 7. Aufl. Lambertus.`,
+      `Neuffer, M. (2013). Case Management. 4. Aufl. Beltz Juventa.`,
+      `Reis, C. & Schulze-Böing, M. (2016). Case Management in der Sozialen Arbeit. Lambertus.`
+    ],
+    related: ["empowerment", "sozialraumorientierung"]
+  },
+  {
+    id: "schutzauftrag",
+    category: "diagnostik",
+    name: "§ 8a SGB VIII — Schutzauftrag bei Kindeswohlgefährdung",
+    founder: "Gesetzlicher Standard; Verfahrensstandards: DJI, Fegert",
+    year: "2005 / 2021 KJSG-Novelle",
+    tags: ["gesetzlich-verbindlich", "verfahrensorientiert", "interventiv"],
+    short: `Gesetzlich verbindliches Verfahren bei Anhaltspunkten für Kindeswohlgefährdung — Risikoeinschätzung mit insoweit erfahrener Fachkraft, Beteiligung, ggf. Meldung.`,
+    theory: `Schutzauftrag als Pflichtaufgabe der öffentlichen und freien Jugendhilfe. Doppelter Adressatenbezug: Schutz des Kindes UND fachliche Begleitung der Eltern, soweit möglich.`,
+    application: `Bei jedem konkreten Verdacht auf Kindeswohlgefährdung — körperliche Misshandlung, sexualisierte Gewalt, Vernachlässigung, seelische Misshandlung. Auch in der Schulsozialarbeit verbindlich.`,
+    example: `Eine Klassenlehrerin berichtet: Marek (9) erscheint mehrfach unangemessen gekleidet im Winter, riecht streng, ist auffällig zurückgezogen, hat Spuren am Arm, die er versteckt. Sie dokumentieren die Anhaltspunkte konkret und nicht-bewertend, nehmen kollegiale Vorberatung in Anspruch und ziehen die insoweit erfahrene Fachkraft hinzu. Gemeinsam erfolgt eine strukturierte Risikoeinschätzung, dann ein Gespräch mit der Mutter. Wenn keine Hilfeannahme erfolgt und die Gefährdung weiterbesteht, erfolgt die Mitteilung an das Jugendamt — auch das ist Schutz.`,
+    prerequisites: `Kenntnis der eigenen Verfahrensstandards; Kontakt zur insoweit erfahrenen Fachkraft (insoFa); klare Dokumentation.`,
+    steps: [
+      `Wahrnehmung — Anhaltspunkte konkret beschreiben (Beobachtung, Aussagen, Veränderungen)`,
+      `Kollegiale Vorberatung — nicht allein bleiben`,
+      `Risikoeinschätzung mit insoFa — strukturiert nach Verfahren des Trägers`,
+      `Einbeziehung der Erziehungsberechtigten und des Kindes — soweit kein Schutz dagegen spricht`,
+      `Hinwirken auf Hilfeannahme; bei Gefährdung und Nichtgewährleistung des Schutzes: Meldung an das Jugendamt`
+    ],
+    strengths: `Klarer rechtlicher Rahmen. Schützt Fachkraft vor isolierten Entscheidungen. Sichert Kindeswohl als oberste Norm.`,
+    limitations: `Verfahrensbürokratie kann hohe Hürde sein. Risiko-Über- oder -Unterschätzung — strukturierte Verfahren sind unverzichtbar.`,
+    sources: [
+      `Fegert, J. M., Wolff, M. & Berthold, T. (2018). Sexueller Kindesmissbrauch und Schutzkonzepte. Beltz Juventa.`,
+      `Deutsches Jugendinstitut (2021). Handbuch Kindeswohlgefährdung. DJI.`,
+      `Meysen, T., Eschelbach, D., Hauck, R. (2018). Schutzauftrag bei Kindeswohlgefährdung. Nomos.`
+    ],
+    related: ["case-management", "trauma-paedagogisch"]
+  },
+  {
+    id: "trauma-paedagogisch",
+    category: "krise",
+    name: "Trauma-pädagogisches Handeln",
+    founder: "Wilma Weiß; Bausum, Besser, Kühn, Weiß",
+    year: "2000er–2010er",
+    tags: ["trauma-sensibel", "haltungsbezogen", "ressourcenorientiert"],
+    short: `Pädagogisches Konzept im Umgang mit traumatisierten Kindern und Jugendlichen — Sicherheit, Stabilisierung, Beziehung als Grundlagen vor jeder weiteren Bearbeitung.`,
+    theory: `Verbindung pädagogischer und traumatherapeutischer Erkenntnisse. Drei Grundprinzipien: Sicheren Ort schaffen, Selbstbemächtigung fördern, Beziehung als Resilienz-Faktor.`,
+    application: `Arbeit mit Kindern und Jugendlichen mit traumatischen Erfahrungen (Flucht, Gewalt, Vernachlässigung, sexualisierte Gewalt). Auch im Schulalltag.`,
+    example: `Aya (12) kam vor sechs Monaten aus Syrien. Sie erschrickt bei lauten Geräuschen, hat in Schultests Blackouts, zieht sich in Pausen zurück. Sie schaffen einen sicheren Ort: einen vereinbarten Rückzugsraum, eine vertraute Bezugsperson, vorhersehbare Strukturen, transparente Regeln. Sie üben mit ihr Erdungs-Techniken (Füße spüren, fünf Dinge benennen) und vermitteln in die KJP für die eigentliche Trauma-Therapie. Sie sind die Beziehung im Schulalltag — die Therapie passiert anderswo.`,
+    prerequisites: `Trauma-pädagogische Basis-Schulung; Bereitschaft zur eigenen Reflexion und Selbstfürsorge; institutioneller Rahmen.`,
+    steps: [
+      `Sicheren äußeren und inneren Ort schaffen — vorhersehbare Strukturen`,
+      `Eigenes pädagogisches Handeln transparent machen — keine Druckmittel`,
+      `Selbstbemächtigung fördern — Kontrolle und Wahlmöglichkeiten anbieten`,
+      `Stabilisierungstechniken vermitteln (Atemübungen, Imaginationen)`,
+      `Im akuten Fall: einfache klare Anweisungen, Beziehungsangebote`
+    ],
+    strengths: `Anerkannter Standard für Kinder mit Traumahintergrund. Verbindet pädagogische und psychotherapeutische Logik.`,
+    limitations: `Ersetzt keine Traumatherapie. Erfordert eigene Selbstfürsorge — sekundäre Traumatisierung ist real.`,
+    sources: [
+      `Weiß, W. (2016). Philipp sucht sein Ich. 8. Aufl. Beltz Juventa.`,
+      `Bausum, J., Besser, L. U., Kühn, M. & Weiß, W. (Hrsg.) (2013). Traumapädagogik. 3. Aufl. Beltz Juventa.`,
+      `Hantke, L. & Görges, H.-J. (2019). Handbuch Traumakompetenz. 4. Aufl. Junfermann.`
+    ],
+    related: ["stabilisierung", "schutzauftrag", "resilienz"]
+  },
+  {
+    id: "suizidpraevention",
+    category: "krise",
+    name: "Suizidprävention in der Schule",
+    founder: "Heidrun Bründel; Aeschi-Konzept (Michel/Jobes)",
+    year: "2000er deutsche Schulkonzepte / 2010er Aeschi",
+    tags: ["interventiv", "verfahrensorientiert", "trauma-sensibel"],
+    short: `Strukturiertes Vorgehen bei Suizidalitäts-Hinweisen — direkte Ansprache, Risikoeinschätzung, Vermittlung in fachliche Hilfe, Schulteam-Verfahren.`,
+    theory: `Direkte Ansprache erhöht NICHT das Risiko (entgegen verbreitetem Mythos). Beziehung und Hoffnung sind zentrale Schutzfaktoren. Aeschi-Ansatz: kollaborative Haltung statt Risiko-Inquisition.`,
+    application: `Schulsozialarbeit, Klassenleitung, Vertrauenslehrer:innen — bei Hinweisen auf Suizidgedanken oder -handlungen.`,
+    example: `Eine 16-jährige Schülerin äußert in der Beratung beiläufig: „Manchmal wäre es einfacher, nicht mehr zu sein.“ Sie sprechen direkt und ruhig an: „Ich mache mir Sorgen — denkst du daran, dir etwas anzutun? Wenn ja, wie konkret?“ Sie aktivieren das schulinterne Krisenkonzept, informieren in Absprache mit ihr die Sorgeberechtigten, übergeben in die KJP — und bleiben bis zur Übergabe in Reichweite. Nach der Krise: kollegiale Beratung für Sie selbst.`,
+    prerequisites: `Schulinternes Krisenkonzept; Notfallnummern und Anlaufstellen kennen; Bereitschaft zur direkten Ansprache.`,
+    steps: [
+      `Warnzeichen wahrnehmen — Verhaltensänderungen, Aussagen, sozialer Rückzug, Verschenken von Wertvollem`,
+      `Direkt und ruhig ansprechen — „Ich mache mir Sorgen, ich frage dich, weil ich es wissen will."`,
+      `Nicht allein lassen, kollaborative Haltung — gemeinsam Hilfsmöglichkeiten besprechen`,
+      `Schule-internes Verfahren aktivieren — Schulleitung, Krisenteam, Sorgeberechtigte`,
+      `Vermittlung in akute fachliche Hilfe (KJP, Krisendienst) — bis zur Übergabe nicht allein lassen`
+    ],
+    strengths: `Standardisiert und international etabliert. Befreit Fachkraft von der Last, „das richtige Wort" finden zu müssen.`,
+    limitations: `Ersetzt keine fachpsychiatrische Hilfe. Erfordert eigene Reflexion — auch nach Krise nicht allein bleiben (kollegiale Beratung, Supervision).`,
+    sources: [
+      `Bründel, H. (2017). Suizidgefährdete Jugendliche. 3. Aufl. Beltz Juventa.`,
+      `Michel, K. & Jobes, D. A. (Hrsg.) (2010). Building a Therapeutic Alliance With the Suicidal Patient. APA.`,
+      `Deutsche Gesellschaft für Suizidprävention (2021). Empfehlungen zum Umgang mit Suizidalität bei Kindern und Jugendlichen. www.suizidprophylaxe.de`
+    ],
+    related: ["trauma-paedagogisch", "stabilisierung", "schutzauftrag"]
+  },
+  {
+    id: "stabilisierung",
+    category: "krise",
+    name: "Stabilisierungstechniken (PITT)",
+    founder: "Luise Reddemann (PITT)",
+    year: "1990er–2000er",
+    tags: ["interventiv", "trauma-sensibel"],
+    short: `Imaginations- und Körper-basierte Techniken zur akuten Stabilisierung bei Belastung — Sicherer Ort, Tresor, Innere Helfer.`,
+    theory: `Imagination als Ressource des Selbst. Akute Stabilisierung VOR jeder Konfrontation mit dem Belastenden — Reihenfolge ist zentral. Selbstwirksamkeit als Heilungsfaktor.`,
+    application: `Akute Krisensituationen, Übergangs-Stabilisierung bis fachliche Hilfe greift, Begleitung traumatisierter Schüler:innen im Schulalltag.`,
+    example: `Eine Schülerin kommt nach einem Pausenhof-Übergriff aufgelöst in Ihr Büro, sie ist nicht ansprechbar. Sie führen sie kurz durch eine Erdungs-Übung — Atem, Füße auf dem Boden, fünf Dinge im Raum benennen. Dann eine Tresor-Übung: das Belastende imaginär in einen sicheren, verschlossenen Raum geben, bis das polizeiliche Gespräch ansteht. Sie ist gehandelt, nicht therapiert — die Therapie kommt später, in der KJP oder einer Trauma-Ambulanz.`,
+    prerequisites: `Eigene Schulung in mindestens den Basis-Techniken; eigene Erfahrung damit; Klarheit, dass dies KEINE Therapie ersetzt.`,
+    steps: [
+      `Erden — Wahrnehmung körperlich verankern (Füße spüren, fünf sichtbare Dinge benennen, Atem)`,
+      `Sicherer Ort — geleitete Imagination eines Ortes, an dem die Person sich völlig sicher fühlt`,
+      `Tresor-Übung — Belastendes imaginär in einen sicheren, verschlossenen Raum geben`,
+      `Innere Helfer aktivieren — wer oder was gibt Kraft, real oder imaginiert`,
+      `Rückkehr ins Hier-und-Jetzt — orientieren, kurze Nachbesprechung`
+    ],
+    strengths: `Einfach erlernbare Techniken mit hoher Wirksamkeit. Stärkt Selbstwirksamkeit. Im akuten Moment hilfreich.`,
+    limitations: `Ersetzt keine Traumatherapie. Bei schweren Dissoziationen Vorsicht — fachliche Begleitung nötig.`,
+    sources: [
+      `Reddemann, L. (2017). Imagination als heilsame Kraft. 21. Aufl. Klett-Cotta.`,
+      `Reddemann, L. (2014). Psychodynamisch Imaginative Traumatherapie PITT. 8. Aufl. Klett-Cotta.`,
+      `Hantke, L. & Görges, H.-J. (2019). Handbuch Traumakompetenz. 4. Aufl. Junfermann.`
+    ],
+    related: ["trauma-paedagogisch", "suizidpraevention"]
+  },
+  {
+    id: "lebensweltorientiert",
+    category: "querschnitt",
+    name: "Lebensweltorientierte Soziale Arbeit",
+    founder: "Hans Thiersch",
+    year: "1986",
+    tags: ["haltungsbezogen", "ressourcenorientiert"],
+    short: `Grundlegender Ansatz Sozialer Arbeit, der die alltägliche Lebenswelt der Adressat:innen ins Zentrum stellt — fünf Strukturmaximen.`,
+    theory: `Phänomenologische und kritische Tradition. Die Lebenswelt als gegebener und gestalteter Erfahrungsraum. Soziale Arbeit unterstützt das Gelingen von Alltag, statt von außen zu definieren.`,
+    application: `Grundhaltung der gesamten Schulsozialarbeit. Konkretisiert sich in Methodenwahl und Beziehungsgestaltung.`,
+    example: `Die Schulsozialarbeit organisiert wöchentlich ein „Eltern-Café“ im Schulgebäude — niedrigschwellig, ohne Anmeldung, mit Kaffee und mehrsprachigem Aushang. Familien mit Sprachbarrieren oder Misstrauen gegenüber Institutionen kommen leichter in Kontakt. Aus dem Café entstehen Einzelberatungen, Vermittlungen ins Jugendamt, kleine Vernetzungen zur OKJA. Die Lebenswelt der Familien wird ernst genommen — nicht ihre Anpassung an die Bürokratie.`,
+    prerequisites: `Reflektierte professionelle Haltung; Verständnis des doppelten Mandats.`,
+    steps: [
+      `Prävention — Bedingungen schaffen, dass Probleme gar nicht erst entstehen`,
+      `Alltagsorientierung — bei den Erfahrungen der Adressat:innen ansetzen`,
+      `Integration — gemeinsam mit anderen Diensten und Institutionen denken`,
+      `Partizipation — Adressat:innen als Mitgestaltende einbeziehen`,
+      `Regionalisierung / Sozialraumbezug — Hilfe dort wo Menschen leben`
+    ],
+    strengths: `Theoretisch tief verankert. Anerkanntes Fundament der bundesdeutschen Schulsozialarbeit.`,
+    limitations: `Hoher Abstraktionsgrad — braucht Übersetzung in konkrete Methoden. Spannung zwischen Anspruch und Praxisrealität.`,
+    sources: [
+      `Thiersch, H. (2014). Lebensweltorientierte Soziale Arbeit. 9. Aufl. Beltz Juventa.`,
+      `Grunwald, K. & Thiersch, H. (Hrsg.) (2016). Praxis Lebensweltorientierter Sozialer Arbeit. 4. Aufl. Beltz Juventa.`,
+      `Speck, K. (2014). Schulsozialarbeit. Eine Einführung. 4. Aufl. Reinhardt.`
+    ],
+    related: ["empowerment", "sozialraumorientierung"]
+  },
+  {
+    id: "empowerment",
+    category: "querschnitt",
+    name: "Empowerment",
+    founder: "Norbert Herriger (DACH); Solomon (1976), Rappaport (1981)",
+    year: "1990er DACH",
+    tags: ["haltungsbezogen", "ressourcenorientiert"],
+    short: `Stärkung der Selbstbestimmung und Selbstwirksamkeit benachteiligter Personen und Gruppen — Hilfe zur Selbsthilfe in vier Ebenen.`,
+    theory: `Kritische Tradition. Annahme, dass Menschen über Ressourcen verfügen, die durch professionelle Unterstützung freigelegt werden können. Macht- und Strukturkritik mitgedacht.`,
+    application: `Querschnitt der Schulsozialarbeit — von der Einzelfallhilfe bis zur Schulentwicklung. Besonders bei marginalisierten Gruppen.`,
+    example: `Sechs Schülerinnen mit Migrationsgeschichte erleben wiederholt diskriminierende Bemerkungen in der Schule, fühlen sich aber einzeln machtlos. Sie unterstützen sie beim Aufbau einer Selbstvertretungsgruppe, die im Klassenrat und in der Schulkonferenz Stimme bekommt. Aus Betroffenen werden Gestalterinnen mit eigener Agenda. Die Schulleitung muss sich mit den vorgebrachten Themen auseinandersetzen — und tut es.`,
+    prerequisites: `Reflektierte Haltung zur eigenen professionellen Macht; Verzicht auf Bevormundung; Geduld.`,
+    steps: [
+      `Individuelle Ebene — Selbstbewusstsein und Selbstwirksamkeit stärken`,
+      `Gruppenebene — kollektive Erfahrungen sichtbar machen, gemeinsame Stärke entwickeln`,
+      `Strukturelle Ebene — Mitbestimmung in der Institution Schule fördern`,
+      `Politische Ebene — Anwaltschaft für strukturelle Veränderungen`,
+      `Eigene Rolle reflektieren — Empowerment bedeutet Macht abzugeben`
+    ],
+    strengths: `Verbindet individuelle und strukturelle Perspektive. Stärkt Selbstwirksamkeit nachhaltig.`,
+    limitations: `Anspruchsvoll — Gefahr der Romantisierung. Wird oft als Methode eingesetzt, ohne strukturelle Konsequenzen mitzudenken.`,
+    sources: [
+      `Herriger, N. (2020). Empowerment in der Sozialen Arbeit. 6. Aufl. Kohlhammer.`,
+      `Theunissen, G. (2013). Empowerment und Inklusion behinderter Menschen. 3. Aufl. Lambertus.`,
+      `Stark, W. (1996). Empowerment. Lambertus.`
+    ],
+    related: ["lebensweltorientiert", "sozialraumorientierung", "systemisch"]
+  },
+  {
+    id: "sozialraumorientierung",
+    category: "querschnitt",
+    name: "Sozialraumorientierung",
+    founder: "Wolfgang Hinte, Maria Lüttringhaus, Helga Oelschlägel",
+    year: "1990er–2000er",
+    tags: ["haltungsbezogen", "praeventiv"],
+    short: `Konzept, das den Sozialraum (Quartier, Schule als Lebenswelt) statt den Einzelfall in den Mittelpunkt stellt — fünf Fachprinzipien.`,
+    theory: `Soziale Probleme sind raumbezogene Probleme. Hilfe muss am Ort der Lebenswelt ansetzen, Ressourcen des Sozialraums nutzen, Kooperation aufbauen.`,
+    application: `Schulsozialarbeit als sozialräumliches Angebot. Vernetzung mit Vereinen, OKJA, Jugendhilfe, Gemeinwesen.`,
+    example: `In Ihrem Quartier gibt es kaum Treffpunkte für 12- bis 16-Jährige am Nachmittag, viele hängen am Bahnhof ab. Sie initiieren mit der OKJA, dem örtlichen Jugendzentrum und zwei Vereinen eine sozialräumliche Runde. Gemeinsam entstehen Kooperationsangebote: Hausaufgabenhilfe im Jugendzentrum, offener Sportraum, ein Schul-Streetwork-Tandem. Die Schulsozialarbeit wird zum Knotenpunkt — nicht zum Einzelfall-Reparaturbetrieb.`,
+    prerequisites: `Sozialraumkenntnis; Kooperationsbereitschaft mit anderen Akteuren; Bereitschaft zur Gestaltung statt nur zur Reaktion.`,
+    steps: [
+      `Wille der Adressat:innen ernst nehmen — Was wollen die Menschen, nicht: Was brauchen sie?`,
+      `Aktivierende Arbeit statt versorgende`,
+      `Ressourcen vor Defiziten erkennen`,
+      `Zielgruppen- und bereichsübergreifende Sicht`,
+      `Kooperation und Koordination als Daueraufgabe`
+    ],
+    strengths: `Verbindet Einzelfall und Strukturarbeit. Fördert Vernetzung und Nachhaltigkeit.`,
+    limitations: `Erfordert institutionellen Rahmen, der das zulässt. Im engen Stundenkontingent oft schwer umzusetzen.`,
+    sources: [
+      `Hinte, W. & Treeß, H. (2014). Sozialraumorientierung in der Jugendhilfe. 2. Aufl. Beltz Juventa.`,
+      `Lüttringhaus, M. & Richers, H. (Hrsg.) (2019). Handbuch aktivierende Befragung. 4. Aufl. Stiftung Mitarbeit.`,
+      `Kessl, F. & Reutlinger, C. (2010). Sozialraum. 2. Aufl. VS Verlag.`
+    ],
+    related: ["lebensweltorientiert", "empowerment", "case-management"]
+  },
+  {
+    id: "resilienz",
+    category: "querschnitt",
+    name: "Resilienzförderung",
+    founder: "Corina Wustmann; Werner & Smith (Kauai); Lösel & Bender",
+    year: "1980er Kauai / 2000er DACH",
+    tags: ["praeventiv", "evidenzbasiert", "ressourcenorientiert"],
+    short: `Gezielte Förderung der psychischen Widerstandsfähigkeit — Schutzfaktoren auf mehreren Ebenen.`,
+    theory: `Resilienz als dynamischer Prozess (nicht als feste Eigenschaft). Schutzfaktoren auf Kind-, Familien- und Umweltebene; Wechselwirkung mit Risikofaktoren.`,
+    application: `Präventiv in Klassen, gezielt bei Risikokindern, in Programmen wie „Papilio" oder „Resilienztraining".`,
+    example: `Leon (10) gilt als Risikokind: häufige Wohnortwechsel, schwierige familiale Situation, Lernrückstände. Sie sorgen für eine verläßliche Beziehung über die Schulsozialarbeit (mindestens eine erwachsene Person, die sicher da ist), vermitteln ihm einen ehrenamtlichen Mentor aus einem Patenprogramm und ermöglichen ihm im Schulchor eine Kompetenzerfahrung. Sie bauen schrittweise Schutzfaktoren auf — ohne den strukturellen Druck herauszureden.`,
+    prerequisites: `Verständnis von Resilienz als Prozess (nicht als Charaktermerkmal); programmatischer Rahmen; Kontinuität.`,
+    steps: [
+      `Beziehungserfahrung — verlässliche, wertschätzende Beziehung zu mind. einer erwachsenen Person`,
+      `Selbstwirksamkeitserfahrung — Erfolge ermöglichen und sichtbar machen`,
+      `Kompetenzerfahrung — kleine erreichbare Aufgaben`,
+      `Stressbewältigungs-Strategien vermitteln (Achtsamkeit, Problemlösestrategien)`,
+      `Soziale Unterstützung im Sozialraum aufbauen`
+    ],
+    strengths: `Empirisch gut belegt. Verbindet Prävention und Intervention. Stärkt langfristige Wirkung.`,
+    limitations: `Nicht als individualisierende Verantwortungs-Verlagerung missverstehen — strukturelle Probleme bleiben strukturell.`,
+    sources: [
+      `Wustmann, C. (2016). Resilienz. 5. Aufl. Cornelsen.`,
+      `Lösel, F. & Bender, D. (2008). Von generellen Schutzfaktoren zu spezifischen protektiven Prozessen. In: Opp & Fingerle (Hrsg.). Was Kinder stärkt. 3. Aufl. Reinhardt.`,
+      `Fröhlich-Gildhoff, K. & Rönnau-Böse, M. (2019). Resilienz. 5. Aufl. Reinhardt UTB.`
+    ],
+    related: ["lebensweltorientiert", "trauma-paedagogisch", "soziale-kompetenz"]
+  },
+  {
+    id: "anti-bias",
+    category: "querschnitt",
+    name: "Anti-Bias-Arbeit / Vorurteilsbewusste Bildung",
+    founder: "Louise Derman-Sparks (USA, 1989); im DACH: ADB Berlin (2003)",
+    year: "1989 USA / 2000er DACH",
+    tags: ["praeventiv", "haltungsbezogen", "gruppenbezogen"],
+    short: `Pädagogischer Ansatz zur kritischen Reflexion von Vorurteilen, Diskriminierung und Privilegien — vier Grundziele auf individueller und struktureller Ebene.`,
+    theory: `Diskriminierung wirkt strukturell und individuell. Reflexion eigener Privilegien und blinder Flecken als Voraussetzung antidiskriminierender Praxis.`,
+    application: `Schulentwicklung, Klassen-Workshops, Selbstreflexion in Teams, Diversitätssensible Beratung.`,
+    example: `In einer 9. Klasse kursiert nach einer Diskussion ein rassistisches Bonmot. Sie greifen das nicht moralisierend auf, sondern führen einen Anti-Bias-Workshop: Was ist die Wirkung dieser Aussage auf Mitbetroffene? Welche Privilegien sind im Spiel? Wer kann was tun? Begleitend prüfen Sie mit der Schulleitung die Lehrmaterialien und Schulordnung auf eigene blinde Flecken — die Reflexion ist strukturell, nicht nur situativ.`,
+    prerequisites: `Bereitschaft zur eigenen Reflexion (auch eigener Privilegien); strukturelle Diskriminierungs-Kenntnis.`,
+    steps: [
+      `Identitäten anerkennen und stärken — alle Kinder sollen sich repräsentiert sehen`,
+      `Empathie und Verständnis für Unterschiede fördern`,
+      `Vorurteile, Stereotype und Diskriminierung kritisch reflektieren — ab dem Vorschulalter`,
+      `Aktiv gegen Diskriminierung handeln — Mut machen, sich zu wehren und zu verbünden`,
+      `Eigene professionelle Praxis und Institution kontinuierlich überprüfen`
+    ],
+    strengths: `Verbindet Haltungs- und Strukturperspektive. International etabliert, evaluiert in pädagogischen Settings.`,
+    limitations: `Erfordert kontinuierliche Auseinandersetzung. Risiko der Symbolpolitik ohne strukturelle Veränderung.`,
+    sources: [
+      `Derman-Sparks, L. & Edwards, J. O. (2010). Anti-Bias Education for Young Children and Ourselves. NAEYC.`,
+      `ADB Köln (Hrsg.) (2014). Vorurteilsbewusste Bildung und Erziehung. ADB.`,
+      `Wagner, P. (Hrsg.) (2017). Handbuch Inklusion. Grundlagen vorurteilsbewusster Bildung und Erziehung. 4. Aufl. Herder.`
+    ],
+    related: ["empowerment", "lebensweltorientiert"]
+  },
+  {
+    id: "biografiearbeit",
+    category: "querschnitt",
+    name: "Biografiearbeit",
+    founder: "Hubert Klingenberger; Hölzle & Jansen",
+    year: "2000er",
+    tags: ["einzelfallbezogen", "ressourcenorientiert"],
+    short: `Methodisch geleitete Auseinandersetzung mit der eigenen Lebensgeschichte — als Reflexions-, Beratungs- und Selbstvergewisserungs-Instrument.`,
+    theory: `Konstruktivistisch-narrative Tradition. Identität entsteht durch das Erzählen der eigenen Geschichte. Veränderung beginnt mit neuer Erzählung.`,
+    application: `Beratung Jugendlicher, Übergangs-Coaching, Selbstreflexion in der Ausbildung Sozialer Arbeit.`,
+    example: `Selma (17), kurz vor dem Schulabschluss, weiß nicht, was kommen soll. In drei Sitzungen zeichnen Sie gemeinsam eine Lebenslinie: Übergänge, gelungene und schwere Erfahrungen, Wendepunkte. Sie würdigt erstmals, wie viele Übergänge sie schon bewältigt hat — der nächste verliert seinen Schrecken. Aus dem „Was werde ich?“ wird „Was nehme ich mit?“ — und das öffnet konkrete Perspektiven.`,
+    prerequisites: `Vertrauen, ausreichend Zeit (mehrere Termine); Sensibilität für mögliche Re-Aktivierung belastender Erfahrungen.`,
+    steps: [
+      `Methodische Eröffnung — Lebenslinie, Familienskizze, Erinnerungsobjekte`,
+      `Selbstwahrnehmung als kontinuierlich Werdende:r — Brüche, Übergänge, Wendepunkte`,
+      `Schwierige und gelungene Erfahrungen würdigen`,
+      `Neue Bedeutungen finden — was sehe ich heute anders?`,
+      `Zukunftsbezogene Perspektive entwickeln`
+    ],
+    strengths: `Tiefgründig, sinnstiftend, identitätsstärkend. Auch zur Selbstreflexion in der Ausbildung wertvoll.`,
+    limitations: `Kann belastende Erinnerungen aktivieren — Begleitkompetenz nötig. Nicht in oberflächlicher Beratung einsetzen.`,
+    sources: [
+      `Hölzle, C. & Jansen, I. (Hrsg.) (2011). Ressourcenorientierte Biografiearbeit. 2. Aufl. VS Verlag.`,
+      `Klingenberger, H. (2003). Lebensmutig. Don Bosco.`,
+      `Ruhe, H. G. (2014). Praxishandbuch Biografiearbeit. 4. Aufl. Beltz Juventa.`
+    ],
+    related: ["genogramm", "rogers", "empowerment"]
+  }
+];
+
+// Fachbegriffs-Glossar — wird inline in Methodenkarten als Tooltip verlinkt und im Glossar-Modus durchsuchbar angezeigt
+const GLOSSAR = [
+  { term: "Allparteilichkeit", aka: ["allparteilich"],
+    definition: `Haltung der Mediator:in: aktiv ALLEN Konfliktparteien gleichermaßen zugewandt. Zu unterscheiden von Neutralität, die distanziert ist — Allparteilichkeit ist die anspruchsvollere Variante, weil sie Beziehung zu allen halten muss.` },
+  { term: "Doppeltes Mandat",
+    definition: `Strukturelle Spannung Sozialer Arbeit zwischen Hilfe (für die Adressat:in) und Kontrolle (im Auftrag des Trägers oder der Gesellschaft). Wer das doppelte Mandat reflektiert, kann transparent damit umgehen, statt es zu verdecken.` },
+  { term: "Insoweit erfahrene Fachkraft", aka: ["insoFa", "insoweit erfahrenen Fachkraft"],
+    definition: `§ 8a SGB VIII: spezialisierte Fachkraft mit Zusatzqualifikation, die bei Anhaltspunkten für Kindeswohlgefährdung verbindlich hinzugezogen werden muss. Sie strukturiert die Risikoeinschätzung kollegial — die handelnde Fachkraft soll nicht allein entscheiden.` },
+  { term: "Triangulation",
+    definition: `Wenn ein Konflikt zwischen zwei Personen über eine dritte Person ausgetragen wird. Im Schulalltag z. B. wenn Schüler:innen den Streit dadurch lösen wollen, dass sie eine Lehrkraft oder Eltern einschalten — das Petzen ist meist Hilfesuche, nicht Lästigkeit.` },
+  { term: "§ 8a SGB VIII", aka: ["§ 8a", "Schutzauftrag"],
+    definition: `Gesetzlich verbindliches Verfahren bei Anhaltspunkten für Kindeswohlgefährdung — verbindliche Risikoeinschätzung mit insoFa, Beteiligung der Erziehungsberechtigten und des Kindes (soweit kein Schutz dagegen spricht), ggf. Meldung an das Jugendamt.` },
+  { term: "KJSG",
+    definition: `Kinder- und Jugendstärkungsgesetz (2021 in Kraft getreten) — Novellierung des SGB VIII mit Stärkung von Beteiligung, Schutz und Inklusion. Hat u. a. den Schutzauftrag und die Selbstvertretung Jugendlicher gestärkt.` },
+  { term: "Lebenswelt",
+    definition: `Phänomenologisches Konzept (Husserl, Schütz, Habermas): die alltäglich erlebte, vorgegebene und gestaltete Erfahrungswelt einer Person. Bei Hans Thiersch zentral für die Lebensweltorientierte Soziale Arbeit.` },
+  { term: "Selbstaktualisierung", aka: ["Selbstaktualisierungstendenz"],
+    definition: `Rogers-Konzept: angeborene Tendenz jedes Menschen zur eigenen Entfaltung und Reifung. Wird unter den richtigen Beziehungsbedingungen wieder zugänglich — Empathie, Wertschätzung, Echtheit.` },
+  { term: "Kongruenz", aka: ["Echtheit"],
+    definition: `Rogers-Konzept der Echtheit: die Fachkraft bleibt als Person transparent und stimmig in der Beziehung, ohne professionelle Maske. Eine der drei Grundhaltungen der personenzentrierten Gesprächsführung.` },
+  { term: "OARS",
+    definition: `Akronym aus der Motivierenden Gesprächsführung — Open questions (offene Fragen), Affirmations (Würdigungen), Reflective listening (aktives Zuhören mit verbalisierender Reflexion), Summarizing (Zusammenfassen).` },
+  { term: "Korrekturreflex",
+    definition: `Begriff aus der Motivierenden Gesprächsführung: der Impuls der Fachkraft, sofort Lösungen anzubieten oder Fehler zu korrigieren. MI warnt ausdrücklich davor — er erzeugt Widerstand, statt Veränderungsbereitschaft zu fördern.` },
+  { term: "Schema", aka: ["Schemata", "Schemamodell"],
+    definition: `Bei Sachse: kognitiv-affektive Bedeutungsstruktur, die wiederkehrende Reaktionsmuster organisiert. In der Klärungsorientierten Beratung wird sie sichtbar gemacht und schrittweise bearbeitet.` },
+  { term: "Soziogramm",
+    definition: `Visuelle Darstellung der Wahl- und Ablehnungsbeziehungen in einer Gruppe nach Moreno (Soziometrie). Macht informelle Strukturen — Cliquen, Außenseiter:innen, Beliebtheits-Hierarchien — sichtbar.` },
+  { term: "Hilfeplangespräch",
+    definition: `§ 36 SGB VIII: regelmäßiges Gespräch zwischen Adressat:innen, Sorgeberechtigten und beteiligten Fachkräften zur Vereinbarung und Überprüfung von Hilfen zur Erziehung. Strukturierter Rahmen für Case Management.` },
+  { term: "Jugendamt",
+    definition: `Behörde der öffentlichen Jugendhilfe nach SGB VIII. Zuständig u. a. für Hilfen zur Erziehung, Schutzauftrag (§ 8a), Inobhutnahmen, Hilfeplanung, Pflegekinderwesen.` },
+  { term: "KJP",
+    definition: `Kinder- und Jugendpsychiatrie und -psychotherapie — fachärztliche Versorgung psychischer Erkrankungen bei Minderjährigen. Häufiger Kooperationspartner der Schulsozialarbeit, besonders bei Krisen.` },
+  { term: "OKJA",
+    definition: `Offene Kinder- und Jugendarbeit — niedrigschwellige Angebote (Jugendhäuser, Streetwork, Kulturarbeit) ohne formale Beziehung zur Schule. Wichtige Vernetzungspartner im Sozialraum.` },
+  { term: "Sozialraum",
+    definition: `Räumlich verortete Lebenswelt der Adressat:innen — Quartier, Schule, Jugendzentrum. Bei Hinte/Lüttringhaus zentraler Bezugspunkt der Sozialraumorientierung: Hilfe wird am Ort der Lebenswelt gestaltet.` },
+  { term: "PITT",
+    definition: `Psychodynamisch Imaginative Traumatherapie — von Luise Reddemann entwickelter Therapieansatz. Stark stabilisierungsorientiert, mit imaginativen Techniken (Sicherer Ort, Tresor, Innere Helfer).` },
+  { term: "Dissoziation",
+    definition: `Schutzreaktion bei Trauma: das innere Erleben spaltet sich in unverbundene Anteile (Wahrnehmung, Gefühl, Erinnerung). Bei schwerer Dissoziation ist Stabilisierung vor jeder Konfrontation zwingend nötig.` },
+  { term: "Aeschi-Konzept", aka: ["Aeschi"],
+    definition: `Internationaler Standard zur Suizidprävention (Michel/Jobes): kollaborative Haltung im Erstgespräch — gemeinsam mit der suizidalen Person nach Verstehen suchen, statt Risiko-Inquisition zu betreiben.` },
+  { term: "Stigmatisierung",
+    definition: `Negative Etikettierung von Personen aufgrund eines Merkmals — kann durch unbedachte Diagnostik (z. B. ungeschützte Soziogramm-Daten) entstehen, wenn Daten Personen sichtbar zuordenbar gemacht werden.` },
+  { term: "Bias",
+    definition: `Systematische Voreingenommenheit — bewusste oder unbewusste Vorurteile, die Wahrnehmung und Handeln beeinflussen. Anti-Bias-Arbeit zielt auf deren Reflexion und Bearbeitung.` },
+  { term: "Privilegien",
+    definition: `Strukturelle Vorteile, die Personen aufgrund von Merkmalen (Hautfarbe, Geschlecht, Herkunft, Klasse, Behinderung) zukommen — meist unsichtbar für die Bevorrechtigten. Reflexion eigener Privilegien ist Voraussetzung antidiskriminierender Praxis.` },
+  { term: "Boomerang-Effekt",
+    definition: `Phänomen aus der Anti-Mobbing-Forschung: Strafe für Mobbende verstärkt oft die Übergriffe (verdeckter, intensiver). Der No Blame Approach umgeht ihn durch Verzicht auf Schuldzuweisung.` },
+  { term: "Asymmetrischer Konflikt", aka: ["asymmetrische Konflikte", "Machtungleichheit"],
+    definition: `Konflikt mit deutlicher Machtungleichheit zwischen den Beteiligten — z. B. Mobbing (Gruppe gegen Einzelne). Mediation ist hier kontraindiziert, weil sie Symmetrie zwischen den Parteien voraussetzt.` },
+  { term: "Symmetrischer Konflikt", aka: ["symmetrische Konflikte"],
+    definition: `Konflikt zwischen Personen mit ungefähr gleicher Macht — typisches Anwendungsfeld der Mediation und der allparteilichen Konfliktklärung.` },
+  { term: "Manualisiert",
+    definition: `Programm oder Methode mit verbindlich beschriebenen Bausteinen, Sitzungen und Übungen — ermöglicht standardisierten Einsatz und empirische Evaluation. Beispiele: fairplayer.manual, GSK, PEKiP.` },
+  { term: "RCT", aka: ["Randomized Controlled Trial", "randomisiert kontrollierte Studie"],
+    definition: `Randomisierte kontrollierte Studie — wissenschaftlicher Goldstandard für Wirksamkeitsnachweise in Therapie und Prävention. Teilnehmende werden zufällig auf Interventions- und Kontrollgruppe verteilt.` },
+  { term: "Kindeswohlgefährdung",
+    definition: `Eine erhebliche Schädigung des körperlichen, geistigen oder seelischen Wohls eines Kindes oder Jugendlichen — Auslöser für das § 8a-Verfahren. Vier Hauptformen: körperliche Misshandlung, sexualisierte Gewalt, Vernachlässigung, seelische Misshandlung.` },
+  { term: "Selbstwirksamkeit",
+    definition: `Bandura-Konzept: die Überzeugung, durch eigenes Handeln gewünschte Wirkungen erzielen zu können. Zentraler Schutzfaktor bei Resilienz und Empowerment.` },
+  { term: "Konstruktivismus", aka: ["konstruktivistisch"],
+    definition: `Erkenntnistheoretische Position: Wirklichkeit wird im sozialen Austausch erzeugt, nicht objektiv abgebildet. Theoretische Basis der systemischen und lösungsorientierten Beratung.` },
+  { term: "Wunderfrage",
+    definition: `Klassische Intervention der lösungsorientierten Beratung (de Shazer): „Angenommen, heute Nacht passierte ein Wunder und das Problem wäre gelöst — woran würden Sie es morgen merken?" Aktiviert Lösungsbilder.` },
+  { term: "Skalierungsfrage", aka: ["Skalierungsfragen"],
+    definition: `Intervention der lösungsorientierten Beratung: „Auf einer Skala von 1 bis 10 — wo stehen Sie? Was wäre einen Schritt höher?" Macht Veränderung greifbar und kleinschrittig planbar.` },
+  { term: "Phänomenologisch", aka: ["Phänomenologie"],
+    definition: `Wissenschaftstheoretische Tradition (Husserl, Schütz): Beschreibung der Welt aus der Erfahrungsperspektive der Subjekte. Grundlage der Lebensweltorientierten Sozialen Arbeit.` }
+];
+
+const QUIZ = [
+  {
+    scenario: `In einer 6. Klasse wird seit Wochen eine Schülerin systematisch ausgegrenzt: Tuscheln, Lachen, niemand will neben ihr sitzen. Die Klassenleitung bittet Sie als Schulsozialarbeit:in um Unterstützung. Was ist methodisch der erste Zugang?`,
+    options: [
+      { id: "no-blame-approach", label: `No Blame Approach mit ausgewählter Helfergruppe` },
+      { id: "konfrontative-paedagogik", label: `Konfrontative Pädagogik mit den mobbenden Schüler:innen` },
+      { id: "mediation", label: `Schulmediation zwischen der ausgegrenzten Schülerin und der Klasse` }
+    ],
+    correct: "no-blame-approach",
+    perOption: {
+      "no-blame-approach": `Richtig. Mobbing ist ein Gruppenphänomen und braucht eine Gruppen-Lösung. Eine Helfergruppe übernimmt freiwillig prosoziale Verantwortung — ohne Schuldzuweisung, ohne Beschämung. Empirisch belegt als wirksamer Erstzugang (Blum/Beck 2015).`,
+      "konfrontative-paedagogik": `Riskant. Konfrontative Pädagogik setzt eine spezifische Zielgruppe verfestigt gewaltbereiter Jugendlicher voraus und gehört in spezialisierte Träger, nicht in den schulischen Erstzugang. Bei Mobbing droht zudem Beschämung des Opfers und Re-Traumatisierung.`,
+      "mediation": `Nicht passend. Mediation setzt symmetrische Konflikte voraus — Mobbing ist per Definition asymmetrisch (Gruppe gegen Einzelne). Wer hier mediiert, behandelt das Opfer wie eine gleichberechtigte Konfliktpartei und legitimiert die Tat indirekt.`,
+    },
+    feedback: `Der No Blame Approach ist hier die Methode der Wahl: Mobbing ist ein Gruppenphänomen und erfordert eine Gruppen-Lösung ohne Schuldzuschreibung; eine Helfergruppe übernimmt freiwillig Verantwortung. Konfrontative Pädagogik setzt eine spezifische Zielgruppe verfestigt gewaltbereiter Jugendlicher voraus und ist nicht der Erstzugang. Mediation scheidet bei dieser asymmetrischen Konstellation (Mobbing = Machtungleichheit) explizit aus — sie ist für symmetrische Konflikte konzipiert (vgl. Blum/Beck 2015).`
+  },
+  {
+    scenario: `Ein Schüler ist hin- und hergerissen, ob er die Schulform wechseln soll. Er sagt einerseits, er sei „eh zu schlecht", andererseits will er die Klasse nicht verlassen. Welche Methode passt am besten zu dieser Ambivalenz?`,
+    options: [
+      { id: "motivierende-gespraechsfuehrung", label: `Motivierende Gesprächsführung (MI) nach Miller/Rollnick` },
+      { id: "case-management", label: `Case Management mit Schule und Eltern` },
+      { id: "konfrontative-paedagogik", label: `Konfrontative Pädagogik zur Klärung der Entscheidung` }
+    ],
+    correct: "motivierende-gespraechsfuehrung",
+    perOption: {
+      "motivierende-gespraechsfuehrung": `Richtig. MI ist genau für solche Ambivalenz-Situationen konzipiert. Die Veränderungsbereitschaft wird aus dem Schüler selbst hervorgerufen — nicht von außen gesetzt. Über offene Fragen, Skalierungen und Würdigung entsteht eigenes Gewicht.`,
+      "case-management": `Nicht passend für diese Phase. Case Management strukturiert komplexe Hilfesysteme — hier geht es zunächst um eine innere Klärung, die der Schüler selbst leisten muss. Erst wenn er sich entschieden hat, könnte Case Management das Umsetzen begleiten.`,
+      "konfrontative-paedagogik": `Riskant. Konfrontation verstärkt bei Ambivalenz fast immer den Widerstand — Miller/Rollnick warnen ausdrücklich vor dem Korrekturreflex. Der Schüler ginge in die Verteidigung, statt seine eigenen Argumente zu entwickeln.`,
+    },
+    feedback: `MI ist genau für solche Ambivalenz-Situationen konzipiert: Veränderungsbereitschaft wird aus dem Klienten selbst hervorgerufen, nicht von außen vorgegeben. Case Management würde greifen, wenn mehrere Hilfesysteme zu koordinieren wären — hier geht es zunächst um die innere Klärung. Konfrontation würde den „Korrekturreflex" verstärken, vor dem MI ausdrücklich warnt, und den Schüler in eine reaktive Verteidigungshaltung bringen.`
+  },
+  {
+    scenario: `Eine Klassenleitung berichtet, das Klima in ihrer 8. Klasse sei „seit Monaten irgendwie schief", sie wisse aber nicht, woran es liegt. Bevor Sie eine Intervention planen, brauchen Sie ein klareres Bild. Was wählen Sie?`,
+    options: [
+      { id: "soziometrie", label: `Klassenklima-Diagnostik / Soziometrie (z. B. LFSK 4–8)` },
+      { id: "klassenrat", label: `Klassenrat einführen und beobachten` },
+      { id: "fairplayer", label: `fairplayer.manual als Standardprogramm starten` }
+    ],
+    correct: "soziometrie",
+    perOption: {
+      "soziometrie": `Richtig. Vor jeder Intervention steht die Diagnostik. Soziometrie (z. B. LFSK 4–8) macht unsichtbare Beziehungs- und Wohlbefindens-Strukturen sichtbar und liefert die Datenbasis für gezielte Maßnahmen — statt Bauchgefühl.`,
+      "klassenrat": `Sinnvolle Maßnahme, aber als zweiter Schritt. Klassenrat ist eine demokratische Intervention — ohne Diagnostik bleibt unklar, an welchen Stellen er ansetzen muss. Erst hingucken, dann handeln.`,
+      "fairplayer": `Zu früh und zu unspezifisch. fairplayer.manual ist ein evidenzbasiertes Programm, das bedarfsorientiert eingesetzt wird — nicht als Standardlösung ohne vorherige Analyse. Erst diagnostizieren, dann passgenau wählen.`,
+    },
+    feedback: `Vor jeder Intervention steht die Diagnostik: Soziometrie macht unsichtbare Beziehungen und Wohlbefindens-Strukturen sichtbar und liefert die Basis für gezielte Maßnahmen. Klassenrat ist eine Intervention — sinnvoll, aber er ersetzt nicht die Diagnostik des Ist-Zustands. fairplayer ist ein evidenzbasiertes Programm, sollte aber bedarfsorientiert eingesetzt werden, nicht als „Standardlösung" ohne Analyse (vgl. Eder 2006; Schubarth 2019).`
+  },
+  {
+    scenario: `Sie beraten ein 13-jähriges Mädchen mit komplexer Familienkonstellation: zwei Trennungen der Eltern, neue Patchwork-Konstellation, Halbgeschwister bei beiden Elternteilen. Sie verlieren den Überblick und das Mädchen auch. Welches Werkzeug?`,
+    options: [
+      { id: "genogramm", label: `Genogrammarbeit über drei Generationen` },
+      { id: "case-management", label: `Case Management mit allen Beteiligten` },
+      { id: "anti-bias", label: `Anti-Bias-Reflexion über Familienformen` }
+    ],
+    correct: "genogramm",
+    perOption: {
+      "genogramm": `Richtig. Das Genogramm ist das visuelle Werkzeug der Wahl für komplexe familiale Strukturen. Drei Generationen mit Symbolik nach McGoldrick/Gerson machen Beziehungen sichtbar — gemeinsam reflektierbar, ohne dass beide den Überblick verlieren.`,
+      "case-management": `Verfrüht. Case Management strukturiert Hilfeleistungen, sobald klar ist, was wo gebraucht wird. Hier ist zunächst die biografische Selbstklärung der Schülerin nötig — das Genogramm geht voraus.`,
+      "anti-bias": `Themenfeld passt nicht. Anti-Bias zielt auf Diskriminierungsreflexion und Privilegien-Bewusstsein. Hier geht es nicht um Diskriminierung, sondern um Familienstruktur-Komplexität.`,
+    },
+    feedback: `Das Genogramm ist das visuelle Werkzeug der Wahl, um komplexe familiale Strukturen sichtbar und gemeinsam reflektierbar zu machen — über drei Generationen mit Symbolik nach McGoldrick/Gerson. Case Management wäre relevant, wenn mehrere Hilfen zu koordinieren wären — hier ist es zunächst eine Frage der Übersicht und biografischen Selbstklärung. Anti-Bias-Arbeit zielt auf Diskriminierungsreflexion, nicht auf Familienstruktur-Visualisierung.`
+  },
+  {
+    scenario: `Erstgespräch mit einem 15-jährigen Schüler, der von der Klassenleitung als „schwierig" beschrieben wurde. Er sitzt verschlossen vor Ihnen, blickt nicht auf, antwortet einsilbig. Welche Grundhaltung tragen Sie als erste?`,
+    options: [
+      { id: "rogers", label: `Personenzentrierte Gesprächsführung nach Rogers` },
+      { id: "motivierende-gespraechsfuehrung", label: `Motivierende Gesprächsführung mit Veränderungsfokus` },
+      { id: "konfrontative-paedagogik", label: `Konfrontative Pädagogik, um die Verschlossenheit aufzubrechen` }
+    ],
+    correct: "rogers",
+    perOption: {
+      "rogers": `Richtig. Bei verschlossenen Erstkontakten ist die personenzentrierte Haltung — Empathie, Echtheit, bedingungslose Wertschätzung — die Voraussetzung für jeden weiteren Schritt. Erst Vertrauen, dann Inhalt.`,
+      "motivierende-gespraechsfuehrung": `Zu früh. MI setzt ein konkretes Veränderungsanliegen voraus — das ist hier noch nicht formuliert. Zuerst muss Beziehung entstehen, in der überhaupt ein Anliegen sichtbar werden kann.`,
+      "konfrontative-paedagogik": `Zerstört die Beziehung von Anfang an. Konfrontation ohne tragfähige Beziehung wird als Angriff erlebt, das verschlossene Kind macht endgültig zu. Pädagogisch fatal im Erstkontakt.`,
+    },
+    feedback: `Rogers' Trias — Empathie, bedingungslose Wertschätzung, Echtheit — ist das Fundament jeder Erstbeziehung; ohne Vertrauen entsteht keine Bearbeitungsmöglichkeit. MI baut auf dieser Grundhaltung auf, setzt aber bereits ein Veränderungsanliegen voraus, das hier noch gar nicht formuliert ist. Konfrontation in dieser Phase würde die Beziehung verhindern, bevor sie entsteht — und übersieht, dass „schwierig" oft Schutzverhalten ist, nicht Verweigerung.`
+  },
+  {
+    scenario: `Eine 14-jährige Schülerin äußert nach der Trennung ihrer Eltern in einem Gespräch: „Manchmal denke ich, alle wären glücklicher ohne mich." Wie ist Ihr methodisches Vorgehen?`,
+    options: [
+      { id: "suizidpraevention", label: `Suizidpräventives Vorgehen: direkt ansprechen, nicht allein lassen, Verfahren aktivieren` },
+      { id: "rogers", label: `Personenzentriert weiter zuhören und spiegeln` },
+      { id: "trauma-paedagogisch", label: `Trauma-pädagogisch stabilisieren und Ressourcen aktivieren` }
+    ],
+    correct: "suizidpraevention",
+    perOption: {
+      "suizidpraevention": `Richtig. Suizidäußerungen erfordern ein strukturiertes Vorgehen: direkte Ansprache (entgegen dem Mythos, das erhöhe das Risiko), kollaborative Risikoeinschätzung, schulinternes Krisenkonzept, Übergabe an die KJP. Bis zur Übergabe nicht allein lassen.`,
+      "rogers": `Nicht ausreichend. Empathie und Beziehung sind unverzichtbar — aber im akuten Krisenfall reichen sie nicht. Die Suizidprävention braucht ergänzend strukturierte Verfahren und fachpsychiatrische Anbindung.`,
+      "trauma-paedagogisch": `Breiter Rahmen, hier zu unspezifisch. Trauma-pädagogisches Handeln strukturiert den Schulalltag bei Trauma — bei akuter Suizidalität ist ein eigenes, spezifisches Krisenverfahren erforderlich.`,
+    },
+    feedback: `Bei Hinweisen auf Suizidalität gilt die direkte Ansprache als Standard (entgegen dem Mythos, sie erhöhe das Risiko); das schulinterne Krisenverfahren ist zu aktivieren. Reines Zuhören (Rogers) ist Voraussetzung der Beziehung, aber bei Suizidhinweisen nicht ausreichend — hier braucht es zusätzlich Struktur und Schutzauftrag. Trauma-pädagogisches Handeln ist mittelfristig wichtig, ersetzt aber nicht die akute Risikoeinschätzung (vgl. Bründel 2017; DGS 2021).`
+  },
+  {
+    scenario: `Ein komplexer Fall: Schülerin mit Schulvermeidung, Mutter überfordert, Jugendamt eingeschaltet, KJP-Diagnostik läuft. Termine, Absprachen, Zuständigkeiten — niemand hat den Überblick. Was bringt Struktur?`,
+    options: [
+      { id: "case-management", label: `Case Management nach Wendt mit klarem Hilfeplan` },
+      { id: "systemisch", label: `Systemische Beratung der ganzen Familie` },
+      { id: "empowerment", label: `Empowerment der Mutter` }
+    ],
+    correct: "case-management",
+    perOption: {
+      "case-management": `Richtig. Bei mehreren beteiligten Hilfesystemen ist Case Management der strukturierende Rahmen — Assessment, Hilfeplanung, klare Zuständigkeiten, Monitoring. Vermeidet Verantwortungs-Pingpong und schafft Verbindlichkeit.`,
+      "systemisch": `Methode, nicht Strukturierung. Systemische Beratung ist ein wertvoller Zugang im Einzelgespräch — aber sie ersetzt nicht die Koordination zwischen Diensten, die hier nötig ist.`,
+      "empowerment": `Haltung, nicht Verfahren. Empowerment ist eine durchgehende Grundhaltung — aber bei akuter Hilfeplanung mit mehreren Akteuren braucht es die Verfahrenslogik von Case Management.`,
+    },
+    feedback: `Case Management ist für genau diese Konstellation entwickelt — mehrere Hilfesysteme, unklare Zuständigkeiten, Bedarf an koordinierter Hilfeplanung mit dokumentierten Vereinbarungen. Systemische Beratung ist methodisch wertvoll für die Familie, ersetzt aber nicht die übergreifende Koordination. Empowerment ist eine Querschnittshaltung, kein Strukturierungsinstrument für komplexe Hilfesysteme (vgl. Wendt 2018; § 36 SGB VIII).`
+  },
+  {
+    scenario: `In einer 9. Klasse sind drei unbegleitete junge Geflüchtete neu, alle mit Fluchterfahrungen und Hinweisen auf belastende Erlebnisse. Sie wollen nicht nur einzelne Schüler:innen, sondern die Gruppensituation als Ganze stärken. Welcher Ansatz?`,
+    options: [
+      { id: "trauma-paedagogisch", label: `Trauma-pädagogisches Handeln als Klassen-Rahmen` },
+      { id: "rogers", label: `Personenzentrierte Einzelgespräche mit den drei Schüler:innen` },
+      { id: "konfrontative-paedagogik", label: `Konfrontative Pädagogik bei Konflikten` }
+    ],
+    correct: "trauma-paedagogisch",
+    perOption: {
+      "trauma-paedagogisch": `Richtig. Bei (potenziell) traumatisierten Schüler:innen schafft trauma-pädagogisches Handeln den Rahmen: sicherer Ort, vorhersehbare Strukturen, Selbstbemächtigung, Stabilisierung. Therapie passiert anderswo — die Schule trägt das Alltagshandeln.`,
+      "rogers": `Methode für einzelne Beratung, hier zu individuell. Bei einer Gruppe junger Geflüchteter geht es um den Rahmen, nicht um die einzelne Beratung. Rogers' Haltung bleibt natürlich Voraussetzung jeder Beziehung.`,
+      "konfrontative-paedagogik": `Absolut unangemessen. Konfrontation bei traumatisierten Schüler:innen birgt akutes Re-Traumatisierungs-Risiko. Auf keinen Fall — auch nicht ansatzweise.`,
+    },
+    feedback: `Trauma-pädagogisches Handeln stellt Sicherheit, vorhersehbare Strukturen und Selbstbemächtigung als Klassen-Prinzipien in den Vordergrund — wirksam für die ganze Gruppe und besonders für traumatisierte Schüler:innen. Personenzentrierte Einzelgespräche sind wertvoll, decken aber das Anliegen Gruppensituation nicht ab. Konfrontative Pädagogik würde re-traumatisierend wirken und ist hier kontraindiziert (vgl. Weiß 2016; Bausum et al. 2013).`
+  },
+  {
+    scenario: `Eine Gruppe Schülerinnen erlebt seit Wochen rassistische Kommentare im Klassenchat. Die Schule will nicht nur einzelne Vorfälle ahnden, sondern strukturell etwas ändern. Welcher Ansatz?`,
+    options: [
+      { id: "anti-bias", label: `Anti-Bias-Arbeit auf Schul- und Klassenebene` },
+      { id: "mediation", label: `Mediation zwischen den Konfliktparteien` },
+      { id: "empowerment", label: `Empowerment der betroffenen Schülerinnen` }
+    ],
+    correct: "anti-bias",
+    perOption: {
+      "anti-bias": `Richtig. Anti-Bias-Arbeit adressiert die strukturelle Dimension von Diskriminierung — Vorurteile, Privilegien, blinde Flecken. Workshop in der Klasse plus Prüfung der eigenen Schule (Materialien, Schulordnung) ist der angemessene Zugang.`,
+      "mediation": `Setzt Symmetrie voraus, die hier nicht gegeben ist. Mediation zwischen Diskriminierten und Diskriminierenden behandelt beide Seiten gleichberechtigt — das verharmlost die strukturelle Dimension und legitimiert das Verhalten.`,
+      "empowerment": `Richtige Tradition, hier aber zu generisch. Empowerment ist Haltung und Querschnitt; für diesen konkreten Anlass ist Anti-Bias das passgenauere methodische Werkzeug.`,
+    },
+    feedback: `Anti-Bias-Arbeit ist der strukturell ausgerichtete Ansatz: Diskriminierung wird als individuelles UND strukturelles Phänomen bearbeitet, eigene Privilegien und Praxis der Institution werden mitreflektiert. Mediation greift bei symmetrischen Konflikten — Diskriminierung ist asymmetrisch und Mediation würde sie verharmlosen. Empowerment der Betroffenen ist wichtig und Teil der Lösung, ersetzt aber nicht die strukturelle Bearbeitung des Diskriminierungsproblems (vgl. Wagner 2017; ADB 2014).`
+  },
+  {
+    scenario: `Eine Lehrkraft und die Mutter eines Schülers sind in einem festgefahrenen Konflikt — Vorwürfe in beide Richtungen, der Schüler leidet. Beide sind grundsätzlich zu einem klärenden Gespräch bereit. Welches Verfahren?`,
+    options: [
+      { id: "mediation", label: `Schulmediation in fünf Phasen` },
+      { id: "konfrontative-paedagogik", label: `Konfrontative Pädagogik gegenüber beiden` },
+      { id: "gewaltfreie-kommunikation", label: `Gewaltfreie Kommunikation als Einzelmethode` }
+    ],
+    correct: "mediation",
+    perOption: {
+      "mediation": `Richtig. Konflikt zwischen zwei erwachsenen Personen mit ungefähr gleicher Macht und beider Bereitschaft — klassisches Anwendungsfeld der Mediation. Strukturiertes 5-Phasen-Verfahren mit allparteilicher Begleitung.`,
+      "konfrontative-paedagogik": `Erwachsenen-Konflikt, falsche Methode. Konfrontative Pädagogik richtet sich an gewaltbereite Jugendliche, nicht an Eltern oder Lehrkräfte. Hier völlig fehl am Platz.`,
+      "gewaltfreie-kommunikation": `Haltung statt Verfahren. GFK ist eine Sprachhaltung, die im Mediations-Verfahren mitläuft. Allein reicht sie für einen verfestigten Erwachsenen-Konflikt nicht — es braucht den strukturierten Rahmen.`,
+    },
+    feedback: `Schulmediation ist der etablierte Standard für symmetrische Konflikte zwischen Erwachsenen, die zur Klärung bereit sind — fünf strukturierte Phasen mit allparteilicher Begleitung. Konfrontative Pädagogik ist für eine völlig andere Zielgruppe (gewaltbereite Jugendliche) konzipiert und hier fehl am Platz. GFK ist eine wertvolle Kommunikationshaltung INNERHALB der Mediation, aber als alleinstehendes Verfahren weniger strukturiert für diese Konstellation (vgl. Faller/Kerntke/Wackmann 2014).`
+  },
+  {
+    scenario: `Eine Schule will als Reaktion auf wiederkehrende Mobbing-Vorfälle eine langfristige, evidenzbasierte Maßnahme als Klassenstandard in Klasse 7–9 etablieren. Was ist die Methode der Wahl?`,
+    options: [
+      { id: "fairplayer", label: `fairplayer.manual als manualisiertes Programm` },
+      { id: "no-blame-approach", label: `No Blame Approach in jedem Einzelfall` },
+      { id: "farsta", label: `Farsta-Methode bei jedem Vorfall` }
+    ],
+    correct: "fairplayer",
+    perOption: {
+      "fairplayer": `Richtig. fairplayer.manual ist ein evidenzbasiertes, manualisiertes Programm — geeignet als langfristiger Klassenstandard. Wirksamkeit empirisch belegt (RCT-Studien). Setzt auf Empathie, moralische Sensibilisierung und Zivilcourage.`,
+      "no-blame-approach": `Intervention, nicht Programm. Der No Blame Approach ist ein Interventionsverfahren bei konkreten Mobbingfällen — nicht als langfristiger Präventions-Standard konzipiert.`,
+      "farsta": `Konfrontatives Einzelfall-Verfahren. Farsta ist die Methode der Wahl bei eskalierten Mobbingfällen, wenn andere Wege gescheitert sind — kein Klassen-Standardprogramm.`,
+    },
+    feedback: `fairplayer.manual ist das evidenzbasierte, manualisierte Präventionsprogramm für die Sekundarstufe I — über 17 Sitzungen mit RCT-validierter Wirkung, ideal als langfristiger Klassenstandard. No Blame Approach ist ein wirksames INTERVENTIONS-Verfahren im Einzelfall, aber kein präventives Klassenprogramm. Farsta ist ein konfrontatives Interventionsverfahren für eskalierte Fälle, nicht für die Standard-Prävention geeignet (vgl. Scheithauer/Bull 2010).`
+  },
+  {
+    scenario: `Ein 16-jähriges Mädchen verschließt sich nach dem Tod der Großmutter, mit der sie sehr eng war. Zu Hause wird Trauer nicht thematisiert, sie soll „funktionieren". Welche Methode öffnet ihr einen Reflexions- und Bedeutungsraum?`,
+    options: [
+      { id: "biografiearbeit", label: `Biografiearbeit mit Lebenslinie und Erinnerungsarbeit` },
+      { id: "motivierende-gespraechsfuehrung", label: `Motivierende Gesprächsführung zu Verhaltensänderung` },
+      { id: "case-management", label: `Case Management mit Hilfeplangespräch` }
+    ],
+    correct: "biografiearbeit",
+    perOption: {
+      "biografiearbeit": `Richtig. Biografiearbeit eröffnet Raum für Trauer, Wendepunkte und Selbstvergewisserung — ohne therapeutisch zu werden. Die Lebenslinie macht das, was zuhause nicht thematisiert wird, sichtbar und bearbeitbar.`,
+      "motivierende-gespraechsfuehrung": `Kein Veränderungsanliegen. MI braucht ein klar umrissenes Verhalten, das verändert werden soll — Trauer ist kein Verhalten, sondern ein Prozess. Hier zu funktional gedacht.`,
+      "case-management": `Zu strukturiert für Trauerarbeit. Case Management koordiniert mehrere Hilfen — bei einer Trauerphase ohne weitere Komplikation ist es überdimensioniert und distanzierend.`,
+    },
+    feedback: `Biografiearbeit eröffnet einen methodisch geleiteten Raum, um schwierige und gelungene Erfahrungen zu würdigen, neue Bedeutungen zu finden und die eigene Geschichte zu erzählen — genau das, was diese Schülerin zu Hause nicht erleben darf. MI zielt auf Verhaltensänderung, nicht auf Trauer- und Identitätsarbeit. Case Management strukturiert Hilfeprozesse, ist aber für die innere Bedeutungsarbeit hier das falsche Werkzeug (vgl. Hölzle/Jansen 2011; Ruhe 2014).`
+  }
+];
+
+const STATE_KEY = "mk_v1";
+let state = {
+  mode: "nachschlagen",
+  filterCategory: "alle",
+  searchTerm: "",
+  quizIndex: 0,
+  quizAnswers: {},
+  quizFinished: false,
+  lernpfadIndex: 0,
+  favoriten: [],
+  quizHistory: [],
+  quizCategoryStats: {},
+  // Lernpfad-Profil: { methodId: { stance: "zutrau"|"unsicher"|"meide", note: "Begruendungstext" } }
+  lernpfadProfil: {},
+  // Quiz: welche Option wird gerade im Feedback angezeigt (kann von der gewaehlten Antwort abweichen)
+  quizFeedbackOption: {},
+  // Nachschlagen-Tag-Filter (Array von Tag-IDs; UND-Verknuepfung)
+  selectedTags: []
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function getMethod(id) {
+  return METHODS.find(m => m.id === id);
+}
+
+function getCatLabel(catId) {
+  const c = CATEGORIES.find(c => c.id === catId);
+  return c ? c.label : catId;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+function renderChips() {
+  const wrap = document.getElementById("categoryChips");
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Kategorie-Filter");
+  const all = [{ id: "alle", label: "Alle" }].concat(CATEGORIES);
+  wrap.innerHTML = all.map(c => {
+    const active = state.filterCategory === c.id;
+    return `<button class="chip ${active ? "active" : ""}" data-cat="${c.id}" type="button" aria-pressed="${active}">${escapeHtml(c.label)}</button>`;
+  }).join("");
+  wrap.querySelectorAll(".chip").forEach(b => {
+    b.addEventListener("click", () => {
+      state.filterCategory = b.dataset.cat;
+      saveState();
+      renderChips();
+      renderGrid();
+    });
+  });
+  renderTagChips();
+}
+
+function renderTagChips() {
+  const wrap = document.getElementById("tagChips");
+  if (!wrap) return;
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Querschnitts-Tag-Filter");
+  state.selectedTags = state.selectedTags || [];
+  // Tags nach Haeufigkeit sortieren, damit die meist genutzten zuerst stehen
+  const counts = {};
+  TAGS.forEach(t => counts[t.id] = 0);
+  METHODS.forEach(m => (m.tags || []).forEach(tid => { if (counts[tid] !== undefined) counts[tid]++; }));
+  const sorted = TAGS.slice().sort((a, b) => counts[b.id] - counts[a.id]);
+
+  let html = sorted.map(t => {
+    const active = state.selectedTags.indexOf(t.id) !== -1;
+    return '<button class="tag-chip' + (active ? ' active' : '') + '" data-tag="' + t.id + '" type="button" aria-pressed="' + active + '" title="' + escapeHtml(t.hint) + ' (' + counts[t.id] + ' Methoden)">'
+      + escapeHtml(t.label) + ' <span style="opacity:.65" aria-hidden="true">·</span> <span class="sr-only">(</span>' + counts[t.id] + '<span class="sr-only"> Methoden)</span>'
+    + '</button>';
+  }).join("");
+  if (state.selectedTags.length > 0) {
+    html += '<button class="tag-chip-clear" id="clearTags" type="button">Filter zurücksetzen</button>';
+  }
+  wrap.innerHTML = html;
+  wrap.querySelectorAll(".tag-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tid = btn.dataset.tag;
+      const idx = state.selectedTags.indexOf(tid);
+      if (idx === -1) state.selectedTags.push(tid);
+      else state.selectedTags.splice(idx, 1);
+      saveState();
+      renderTagChips();
+      renderGrid();
+    });
+  });
+  const clearBtn = document.getElementById("clearTags");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      state.selectedTags = [];
+      saveState();
+      renderTagChips();
+      renderGrid();
+    });
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById("methodGrid");
+  const term = state.searchTerm.toLowerCase().trim();
+  const activeTags = state.selectedTags || [];
+  const filtered = METHODS.filter(m => {
+    if (state.filterCategory !== "alle" && m.category !== state.filterCategory) return false;
+    if (term) {
+      const hay = (m.name + " " + m.founder + " " + m.short + " " + m.theory + " " + m.application).toLowerCase();
+      if (!hay.includes(term)) return false;
+    }
+    if (activeTags.length > 0) {
+      const mTags = m.tags || [];
+      // UND-Verknuepfung: alle aktiven Tags muessen vorhanden sein
+      for (let i = 0; i < activeTags.length; i++) {
+        if (mTags.indexOf(activeTags[i]) === -1) return false;
+      }
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)">Keine Methode entspricht den Filterkriterien.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(m => {
+    const tagsHtml = (m.tags && m.tags.length > 0)
+      ? '<div class="card-tags">' + m.tags.map(tid => '<span class="card-tag">' + escapeHtml(getTagLabel(tid)) + '</span>').join("") + '</div>'
+      : "";
+    return '<button class="card" data-id="' + escapeHtml(m.id) + '" type="button" aria-label="' + escapeHtml(m.name + ' — Methodenkarte öffnen') + '">'
+      + '<div class="card-cat">' + escapeHtml(getCatLabel(m.category)) + '</div>'
+      + '<div class="card-title">' + escapeHtml(m.name) + '</div>'
+      + '<div class="card-founder">' + escapeHtml(m.founder) + ' &middot; ' + escapeHtml(m.year) + '</div>'
+      + '<div class="card-short">' + escapeHtml(m.short) + '</div>'
+      + tagsHtml
+    + '</button>';
+  }).join("");
+
+  grid.querySelectorAll(".card").forEach(c => {
+    c.addEventListener("click", () => openDetail(c.dataset.id));
+  });
+}
+
+function openDetail(id) {
+  const m = getMethod(id);
+  if (!m) return;
+  const modal = document.getElementById("detailModal");
+
+  const forwardIds = (m.related || []).filter(rid => getMethod(rid));
+  const inverseIds = getInverseRelated(m.id);
+
+  // Quick-Box oben: alle direkt verwandten Methoden als kompakte Inline-Liste
+  let quickHtml = "";
+  if (forwardIds.length > 0) {
+    const links = forwardIds.map(rid => {
+      const r = getMethod(rid);
+      return '<button class="related-inline-link" data-id="' + escapeHtml(r.id) + '">' + escapeHtml(r.name) + '</button>';
+    }).join('<span class="related-inline-sep">·</span>');
+    quickHtml = ''
+      + '<div class="related-quick">'
+        + '<div class="related-quick-label">Verwandt mit</div>'
+        + '<div class="related-inline">' + links + '</div>'
+      + '</div>';
+  }
+
+  // Vollstaendige Verwandtschafts-Sektion unten
+  let relatedSectionHtml = "";
+  const hasAny = forwardIds.length > 0 || inverseIds.length > 0;
+  if (hasAny) {
+    let inner = '<p class="related-lead">Klicken Sie auf eine Methode, um zu ihrer Karte zu wechseln. So lassen sich Beziehungen, Abgrenzungen und gemeinsame Wurzeln vergleichend erschließen.</p>';
+    if (forwardIds.length > 0) {
+      inner += '<div style="margin-top:8px"><strong style="font-size:13px;color:var(--accent)">Diese Methode verweist auf:</strong>'
+        + '<div class="related-chips">' + forwardIds.map(relatedChipHtml).join("") + '</div></div>';
+    }
+    if (inverseIds.length > 0) {
+      inner += '<div style="margin-top:14px"><strong style="font-size:13px;color:var(--accent)">Andere Methoden verweisen auf diese:</strong>'
+        + '<div class="related-chips">' + inverseIds.map(relatedChipHtml).join("") + '</div></div>';
+    }
+    relatedSectionHtml = '<div class="section"><h3>Verwandte Methoden im Beziehungsgeflecht</h3><div class="related-section">' + inner + '</div></div>';
+  }
+
+  // Empfohlene Vergleichspaare fuer diese Methode
+  const myPairs = findComparePairsFor(m.id);
+  let suggestedComparesHtml = "";
+  if (myPairs.length > 0) {
+    const pairsHtml = myPairs.map((p, i) => {
+      const otherId = (p.a === m.id) ? p.b : p.a;
+      const other = getMethod(otherId);
+      if (!other) return "";
+      const pairIdx = COMPARE_PAIRS.indexOf(p);
+      return '<button class="compare-suggestion" data-pair-idx="' + pairIdx + '">'
+        + '<div class="compare-suggestion-vs">'
+          + 'Vergleich mit <strong>' + escapeHtml(other.name) + '</strong>'
+          + '<span class="compare-suggestion-arrow">›</span>'
+        + '</div>'
+        + '<div class="compare-suggestion-q">' + escapeHtml(p.q) + '</div>'
+      + '</button>';
+    }).join("");
+    suggestedComparesHtml = ''
+      + '<div class="section"><h3>Empfohlene Vergleiche mit dieser Methode</h3>'
+        + '<div class="compare-suggestion-section">'
+          + '<p class="compare-suggestion-lead">Klick auf einen Vergleich wechselt direkt in den Vergleichen-Modus und lädt das Paar mit Leitfrage. Klassische Klausur-Verwechslungen werden im Kontrast schärfer.</p>'
+          + '<div class="compare-suggestion-list">' + pairsHtml + '</div>'
+        + '</div>'
+      + '</div>';
+  }
+
+  modal.innerHTML = `
+    <button class="modal-close" id="detailClose" type="button" aria-label="Methoden-Detail schließen">&times;</button>
+    <div class="card-cat" style="margin-bottom:6px">${escapeHtml(getCatLabel(m.category))}</div>
+    <h2 id="detailTitle">${escapeHtml(m.name)}</h2>
+    <div class="modal-meta">
+      <span><strong>Begründer:</strong> ${escapeHtml(m.founder)}</span>
+      <span><strong>Jahr:</strong> ${escapeHtml(m.year)}</span>
+    </div>
+    ${(m.tags && m.tags.length > 0) ? `<div class="detail-tags">${m.tags.map(tid => {
+      const t = getTag(tid);
+      const hint = t ? t.hint : "";
+      return '<span class="detail-tag" title="' + escapeHtml(hint) + '">' + escapeHtml(getTagLabel(tid)) + '</span>';
+    }).join("")}</div>` : ""}
+    ${quickHtml}
+    <div class="section"><h3>Kurz</h3><p>${escapeHtml(m.short)}</p></div>
+    <div class="section"><h3>Theoretischer Hintergrund</h3><p>${escapeHtml(m.theory)}</p></div>
+    <div class="section"><h3>Anwendung in der Schulsozialarbeit</h3><p>${escapeHtml(m.application)}</p></div>
+    ${m.example ? `<div class="section example-section"><h3>Beispielfall aus der Praxis</h3><p>${escapeHtml(m.example)}</p></div>` : ""}
+    <div class="section"><h3>Voraussetzungen</h3><p>${escapeHtml(m.prerequisites)}</p></div>
+    <div class="section"><h3>Schritte</h3><ol>${m.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
+    <div class="section"><h3>Stärken</h3><p>${escapeHtml(m.strengths)}</p></div>
+    <div class="section"><h3>Grenzen und Vorsicht</h3><p>${escapeHtml(m.limitations)}</p></div>
+    <div class="section sources"><h3>Quellen</h3><ul>${m.sources.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>
+    ${relatedSectionHtml}
+    ${suggestedComparesHtml}
+  `;
+  document.getElementById("detailOverlay").classList.add("active");
+  // Scroll des Detail-Panels nach oben, damit der Wechsel zwischen Methoden nicht in der Mitte landet
+  modal.scrollTop = 0;
+  document.getElementById("detailClose").addEventListener("click", closeDetail);
+  modal.querySelectorAll(".related-chip, .related-inline-link").forEach(ch => {
+    ch.addEventListener("click", () => openDetail(ch.dataset.id));
+  });
+  modal.querySelectorAll(".compare-suggestion").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.dataset.pairIdx, 10);
+      const pair = COMPARE_PAIRS[idx];
+      if (!pair) return;
+      closeDetail();
+      setMode("vergleichen");
+      // Setmode hat renderCompareSelects gerufen; jetzt das gewuenschte Paar laden
+      setTimeout(() => loadComparePair(pair), 30);
+    });
+  });
+  applyGlossaryMarkup(modal);
+}
+
+function closeDetail() {
+  document.getElementById("detailOverlay").classList.remove("active");
+}
+
+// =============== GLOSSAR ===============
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+let GLOSSAR_PATTERN = null;
+let GLOSSAR_LOOKUP = null;
+function buildGlossarIndex() {
+  const all = [];
+  GLOSSAR.forEach(g => {
+    all.push({ key: g.term, canonical: g.term });
+    (g.aka || []).forEach(a => all.push({ key: a, canonical: g.term }));
+  });
+  // Sort by length desc, damit laengere Begriffe vor ihren Substrings matchen
+  all.sort((a, b) => b.key.length - a.key.length);
+  GLOSSAR_LOOKUP = {};
+  all.forEach(e => { GLOSSAR_LOOKUP[e.key.toLowerCase()] = e.canonical; });
+  // Pattern: alle Begriffe, mit Wortgrenze davor und danach. § 8a braucht Sonderbehandlung.
+  const escaped = all.map(e => escapeRegex(e.key));
+  // Wortgrenze einfach via lookbehind/lookahead auf Buchstaben/Ziffer
+  GLOSSAR_PATTERN = new RegExp("(?<![A-Za-zÄÖÜäöüß0-9])(" + escaped.join("|") + ")(?![A-Za-zÄÖÜäöüß0-9])", "g");
+}
+
+function getGlossarEntry(canonicalTerm) {
+  return GLOSSAR.find(g => g.term === canonicalTerm);
+}
+
+function applyGlossaryMarkup(rootEl) {
+  if (!rootEl || !GLOSSAR_PATTERN) return;
+  // Sammle Text-Knoten, die in passenden Containern liegen.
+  // Skip headings, navigation, chips, code, sources, modal-meta etc.
+  const SKIP_SELECTORS = ".glossary-term, .related-chip, .related-inline-link, .related-quick, .related-section, .modal-meta, .card-cat, .meta, .sources, h1, h2, h3, h4, .lernpfad-cat, .selbst-block";
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node) {
+      if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+      if (node.parentElement.closest(SKIP_SELECTORS)) return NodeFilter.FILTER_REJECT;
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const targets = [];
+  let n;
+  while ((n = walker.nextNode())) targets.push(n);
+  targets.forEach(node => {
+    GLOSSAR_PATTERN.lastIndex = 0;
+    const text = node.nodeValue;
+    if (!GLOSSAR_PATTERN.test(text)) return;
+    GLOSSAR_PATTERN.lastIndex = 0;
+    const html = text.replace(GLOSSAR_PATTERN, function(m) {
+      const canonical = GLOSSAR_LOOKUP[m.toLowerCase()];
+      if (!canonical) return m;
+      return '<span class="glossary-term" data-term="' + escapeHtml(canonical) + '" tabindex="0">' + escapeHtml(m) + "</span>";
+    });
+    const wrap = document.createElement("span");
+    wrap.innerHTML = html;
+    node.parentNode.replaceChild(wrap, node);
+  });
+  // Click/hover-Handler binden
+  rootEl.querySelectorAll(".glossary-term").forEach(el => {
+    if (el.dataset.bound) return;
+    el.dataset.bound = "1";
+    el.addEventListener("click", e => { e.stopPropagation(); showGlossaryPopover(el); });
+    el.addEventListener("mouseenter", () => showGlossaryPopover(el));
+    el.addEventListener("mouseleave", () => scheduleHidePopover());
+    el.addEventListener("focus", () => showGlossaryPopover(el));
+    el.addEventListener("blur", () => scheduleHidePopover());
+  });
+}
+
+let _activePopover = null;
+let _hideTimer = null;
+function scheduleHidePopover() {
+  clearTimeout(_hideTimer);
+  _hideTimer = setTimeout(hideGlossaryPopover, 220);
+}
+function hideGlossaryPopover() {
+  if (_activePopover) {
+    _activePopover.remove();
+    _activePopover = null;
+  }
+}
+function showGlossaryPopover(termEl) {
+  clearTimeout(_hideTimer);
+  hideGlossaryPopover();
+  const canonical = termEl.dataset.term;
+  const entry = getGlossarEntry(canonical);
+  if (!entry) return;
+  const pop = document.createElement("div");
+  pop.className = "glossary-popover";
+  pop.setAttribute("role", "tooltip");
+  pop.setAttribute("aria-live", "polite");
+  pop.innerHTML = '<span class="glossary-popover-term">' + escapeHtml(entry.term) + "</span>"
+    + escapeHtml(entry.definition)
+    + ' <button class="glossary-popover-link" data-term="' + escapeHtml(entry.term) + '" type="button">Im Glossar öffnen ›</button>';
+  document.body.appendChild(pop);
+  // Position: unter dem Begriff, Viewport-clipped
+  const rect = termEl.getBoundingClientRect();
+  const top = window.scrollY + rect.bottom + 6;
+  let left = window.scrollX + rect.left;
+  // Nach dem Anhängen Breite messen
+  const w = pop.offsetWidth;
+  if (left + w > window.scrollX + window.innerWidth - 16) {
+    left = window.scrollX + window.innerWidth - 16 - w;
+  }
+  if (left < window.scrollX + 8) left = window.scrollX + 8;
+  pop.style.top = top + "px";
+  pop.style.left = left + "px";
+  _activePopover = pop;
+  // Hover ueber Popover behaelt es offen
+  pop.addEventListener("mouseenter", () => clearTimeout(_hideTimer));
+  pop.addEventListener("mouseleave", scheduleHidePopover);
+  // Link „Im Glossar oeffnen"
+  const link = pop.querySelector(".glossary-popover-link");
+  if (link) {
+    link.addEventListener("click", e => {
+      e.stopPropagation();
+      hideGlossaryPopover();
+      setMode("glossar");
+      setTimeout(() => {
+        // Highlight + Scroll zum Eintrag
+        const id = "glossar-" + slugify(entry.term);
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add("highlight");
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => el.classList.remove("highlight"), 2400);
+        }
+      }, 50);
+    });
+  }
+}
+
+function slugify(s) {
+  return s.toLowerCase()
+    .replace(/[äÄ]/g, "a").replace(/[öÖ]/g, "o").replace(/[üÜ]/g, "u").replace(/ß/g, "ss")
+    .replace(/§/g, "par").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function renderGlossar() {
+  const list = document.getElementById("glossarList");
+  if (!list) return;
+  const search = (document.getElementById("glossarSearch").value || "").toLowerCase().trim();
+  const sorted = GLOSSAR.slice().sort((a, b) => a.term.localeCompare(b.term, "de"));
+  const filtered = search
+    ? sorted.filter(g =>
+        g.term.toLowerCase().includes(search)
+        || (g.aka || []).some(a => a.toLowerCase().includes(search))
+        || g.definition.toLowerCase().includes(search))
+    : sorted;
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="glossar-empty">Kein Eintrag gefunden.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(g => {
+    const id = "glossar-" + slugify(g.term);
+    const akaHtml = (g.aka && g.aka.length > 0)
+      ? '<div class="glossar-entry-aka">auch: ' + g.aka.map(escapeHtml).join(", ") + '</div>'
+      : '';
+    return '<div class="glossar-entry" id="' + id + '">'
+      + '<div class="glossar-entry-term">' + escapeHtml(g.term) + '</div>'
+      + akaHtml
+      + '<div class="glossar-entry-def">' + escapeHtml(g.definition) + '</div>'
+    + '</div>';
+  }).join("");
+}
+
+buildGlossarIndex();
+
+// Welche Methoden referenzieren diese (inverse related)
+function getInverseRelated(methodId) {
+  return METHODS.filter(m => Array.isArray(m.related) && m.related.indexOf(methodId) !== -1).map(m => m.id);
+}
+
+// Liefert eine Liste eindeutiger verwandter Methoden-IDs (forward + inverse), ohne Selbstbezug
+function getAllRelatedIds(methodId) {
+  const m = getMethod(methodId);
+  const set = new Set();
+  if (m && Array.isArray(m.related)) m.related.forEach(id => set.add(id));
+  getInverseRelated(methodId).forEach(id => set.add(id));
+  set.delete(methodId);
+  return Array.from(set);
+}
+
+function relatedChipHtml(rid) {
+  const r = getMethod(rid);
+  if (!r) return "";
+  return '<span class="related-chip" data-id="' + escapeHtml(r.id) + '" title="Zu „' + escapeHtml(r.name) + '“ wechseln">'
+    + escapeHtml(r.name)
+    + '<span class="related-chip-cat">' + escapeHtml(getCatLabel(r.category)) + '</span>'
+  + '</span>';
+}
+
+function renderQuizFeedback(q, answer, viewedOptionId) {
+  if (!viewedOptionId) return "";
+  const viewedIsCorrect = (viewedOptionId === q.correct);
+  const viewedIsChosen = (viewedOptionId === answer);
+  const viewedMethod = getMethod(viewedOptionId);
+  const viewedLabel = viewedMethod ? viewedMethod.name : viewedOptionId;
+
+  // Header je nach Konstellation
+  let header = "";
+  let cls = "feedback";
+  if (viewedIsChosen && viewedIsCorrect) {
+    header = "🟢 Richtig — das war Ihre Wahl";
+    cls += " good";
+  } else if (viewedIsChosen && !viewedIsCorrect) {
+    header = "🔴 Ihre Wahl — nicht optimal";
+    cls += " bad";
+  } else if (!viewedIsChosen && viewedIsCorrect) {
+    header = "🟢 Die passende Methode";
+    cls += " good";
+  } else {
+    header = "⚪ Alternative Wahl";
+    cls += " neutral";
+  }
+
+  // Per-Option-Feedback-Text (mit Fallback auf altes globales feedback)
+  const fbText = (q.perOption && q.perOption[viewedOptionId])
+    ? q.perOption[viewedOptionId]
+    : (q.feedback || "");
+
+  // Hinweistext je nach Modus
+  const hint = viewedIsChosen
+    ? "Klick auf eine andere Option zeigt dort die Begründung — gewertet wird nur Ihre erste Wahl."
+    : "Sie sehen gerade die Begründung für eine nicht gewählte Option. Klick auf eine andere Option wechselt die Sicht.";
+
+  return ''
+    + '<div class="' + cls + '" role="region" aria-live="polite" aria-atomic="true">'
+      + '<strong>' + header + '</strong> '
+      + '<span class="feedback-method-label">' + escapeHtml(viewedLabel) + '</span>'
+      + '<p class="feedback-text">' + escapeHtml(fbText) + '</p>'
+      + (viewedMethod
+          ? '<button class="btn btn-secondary feedback-method-link" id="quizOpenMethod" data-method-id="' + escapeHtml(viewedMethod.id) + '">Methodenkarte zu „' + escapeHtml(viewedMethod.name) + '“ öffnen ›</button>'
+          : '')
+      + '<p class="feedback-hint">' + hint + '</p>'
+    + '</div>';
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById("quizWrap");
+  if (state.quizIndex >= QUIZ.length) {
+    state.quizFinished = true;
+    saveState();
+    renderQuizSummary();
+    return;
+  }
+  const q = QUIZ[state.quizIndex];
+  const idx = state.quizIndex;
+  const answer = state.quizAnswers[idx];
+  const answered = answer !== undefined;
+
+  // Antwort-Reihenfolge pro Vignette einmalig zufaellig festlegen und merken,
+  // damit die richtige Antwort nicht immer an Position 1 steht.
+  state.quizOptionOrder = state.quizOptionOrder || {};
+  if (!state.quizOptionOrder[idx] || state.quizOptionOrder[idx].length !== q.options.length) {
+    const order = q.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    state.quizOptionOrder[idx] = order;
+    saveState();
+  }
+  const orderedOptions = state.quizOptionOrder[idx].map(i => q.options[i]);
+
+  // Welche Option wird im Feedback aktuell angezeigt?
+  // Default: die gewaehlte Antwort. Nach Klick auf eine andere Option: diese.
+  state.quizFeedbackOption = state.quizFeedbackOption || {};
+  const viewedOptionId = answered ? (state.quizFeedbackOption[idx] || answer) : undefined;
+
+  wrap.innerHTML = `
+    <div class="quiz-progress">
+      <span>Vignette ${idx + 1} von ${QUIZ.length}</span>
+      <span>${Object.keys(state.quizAnswers).filter(k => state.quizAnswers[k] === QUIZ[k].correct).length} richtig</span>
+    </div>
+    <div class="quiz-bar" role="progressbar" aria-label="Quiz-Fortschritt" aria-valuenow="${idx}" aria-valuemin="0" aria-valuemax="${QUIZ.length}"><div class="quiz-bar-fill" style="width:${((idx) / QUIZ.length) * 100}%"></div></div>
+    <div class="vignette">
+      <div class="vignette-num">Fallvignette ${idx + 1}</div>
+      <div class="vignette-text">${escapeHtml(q.scenario)}</div>
+      <div class="vignette-options">
+        ${orderedOptions.map(o => {
+          let cls = "vignette-option";
+          if (answered) {
+            if (o.id === q.correct) cls += " correct";
+            else if (o.id === answer) cls += " wrong";
+            else cls += " dim";
+            if (o.id === viewedOptionId) cls += " viewed";
+          }
+          return `<button class="${cls}" data-id="${o.id}">${escapeHtml(o.label)}</button>`;
+        }).join("")}
+      </div>
+      ${answered ? renderQuizFeedback(q, answer, viewedOptionId) : ""}
+      <div class="quiz-nav">
+        <button class="btn btn-secondary" id="quizPrev" ${idx === 0 ? "disabled" : ""}>Zurück</button>
+        <button class="btn btn-primary" id="quizNext" ${!answered ? "disabled" : ""}>${idx === QUIZ.length - 1 ? "Auswertung" : "Weiter"}</button>
+      </div>
+    </div>
+  `;
+
+  wrap.querySelectorAll(".vignette-option").forEach(b => {
+    b.addEventListener("click", () => {
+      // Vor der ersten Antwort: Auswahl als Antwort speichern, Feedback dieser Option zeigen
+      if (state.quizAnswers[idx] === undefined) {
+        state.quizAnswers[idx] = b.dataset.id;
+        state.quizFeedbackOption[idx] = b.dataset.id;
+        saveState();
+        renderQuiz();
+        return;
+      }
+      // Nach der Antwort: Klick wechselt das angezeigte Feedback auf diese Option
+      state.quizFeedbackOption[idx] = b.dataset.id;
+      saveState();
+      renderQuiz();
+    });
+  });
+
+  // Methodenkarte oeffnen-Button im Feedback
+  const openMethodBtn = document.getElementById("quizOpenMethod");
+  if (openMethodBtn) {
+    openMethodBtn.addEventListener("click", () => {
+      const mid = openMethodBtn.dataset.methodId;
+      if (mid) openDetail(mid);
+    });
+  }
+  document.getElementById("quizPrev").addEventListener("click", () => {
+    if (state.quizIndex > 0) {
+      state.quizIndex--;
+      saveState();
+      renderQuiz();
+    }
+  });
+  document.getElementById("quizNext").addEventListener("click", () => {
+    state.quizIndex++;
+    saveState();
+    renderQuiz();
+  });
+}
+
+function categoryOfVignette(q) {
+  // Kategorisiert die Vignette nach der Kategorie der korrekten Methode
+  const m = getMethod(q.correct);
+  return m ? m.category : "querschnitt";
+}
+
+function computeRunCategoryBreakdown() {
+  // {catId: {right, total}} fuer den gerade abgeschlossenen Lauf
+  const breakdown = {};
+  CATEGORIES.forEach(c => { breakdown[c.id] = { right: 0, total: 0 }; });
+  Object.keys(state.quizAnswers).forEach(k => {
+    const idx = parseInt(k, 10);
+    const q = QUIZ[idx];
+    if (!q) return;
+    const cat = categoryOfVignette(q);
+    if (!breakdown[cat]) breakdown[cat] = { right: 0, total: 0 };
+    breakdown[cat].total += 1;
+    if (state.quizAnswers[k] === q.correct) breakdown[cat].right += 1;
+  });
+  return breakdown;
+}
+
+function recordQuizRunInHistory(breakdown, correctCount, total) {
+  // History-Eintrag (cap auf 10 letzte Versuche)
+  const entry = {
+    ts: Date.now(),
+    correct: correctCount,
+    total: total,
+    pct: total > 0 ? Math.round((correctCount / total) * 100) : 0,
+    breakdown: breakdown
+  };
+  state.quizHistory = state.quizHistory || [];
+  state.quizHistory.unshift(entry);
+  if (state.quizHistory.length > 10) state.quizHistory = state.quizHistory.slice(0, 10);
+
+  // Kumulierte Statistik pro Kategorie ueber alle Versuche
+  state.quizCategoryStats = state.quizCategoryStats || {};
+  CATEGORIES.forEach(c => {
+    const cur = state.quizCategoryStats[c.id] || { right: 0, total: 0, runs: 0 };
+    const part = breakdown[c.id] || { right: 0, total: 0 };
+    if (part.total > 0) {
+      cur.right += part.right;
+      cur.total += part.total;
+      cur.runs += 1;
+      state.quizCategoryStats[c.id] = cur;
+    }
+  });
+  saveState();
+}
+
+function tierForPct(pct) {
+  return pct >= 75 ? "good" : pct >= 50 ? "mid" : "bad";
+}
+
+function formatTimestamp(ts) {
+  const d = new Date(ts);
+  const pad = n => (n < 10 ? "0" + n : "" + n);
+  return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+function renderQuizSummary() {
+  const wrap = document.getElementById("quizWrap");
+  const correctCount = Object.keys(state.quizAnswers).filter(k => state.quizAnswers[k] === QUIZ[k].correct).length;
+  const total = QUIZ.length;
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  let comment = "";
+  if (pct >= 90) comment = "Hervorragend. Sehr sichere Methodenkenntnis.";
+  else if (pct >= 70) comment = "Gut. Solide Grundlagen, einige Methoden noch einmal vertiefen.";
+  else if (pct >= 50) comment = "Solide Basis. Einzelne Vignetten gezielt nacharbeiten.";
+  else comment = "Vertiefende Auseinandersetzung empfohlen. Lernpfad und Nachschlagen helfen weiter.";
+
+  // Aktuellen Lauf in Verlaufsstatistik speichern (idempotent: nur wenn quizFinished erstmals erreicht)
+  const runBreakdown = computeRunCategoryBreakdown();
+  if (!state._quizRunRecorded) {
+    recordQuizRunInHistory(runBreakdown, correctCount, total);
+    state._quizRunRecorded = true;
+  }
+
+  // Pro-Kategorie-Bars fuer den aktuellen Lauf
+  const catRowsHtml = CATEGORIES.map(c => {
+    const part = runBreakdown[c.id] || { right: 0, total: 0 };
+    if (part.total === 0) {
+      return '<div class="cat-row cat-row--empty">'
+        + '<div class="cat-row-name">' + escapeHtml(c.label) + '</div>'
+        + '<div class="cat-row-meta">in diesem Lauf nicht geprueft</div>'
+        + '</div>';
+    }
+    const p = Math.round((part.right / part.total) * 100);
+    const tier = tierForPct(p);
+    let comm = "";
+    if (tier === "good") comm = "Sehr sicher.";
+    else if (tier === "mid") comm = "Solide, aber Luft nach oben.";
+    else comm = "Hier liegt der groesste Lern-Hebel.";
+    return '<div class="cat-row">'
+      + '<div class="cat-row-name">' + escapeHtml(c.label) + '</div>'
+      + '<div class="cat-bar"><div class="cat-bar-fill tier-' + tier + '" style="width:' + p + '%"></div></div>'
+      + '<div class="cat-row-meta"><span class="cat-pct">' + p + '%</span>' + part.right + '/' + part.total + ' &middot; ' + comm + '</div>'
+      + '</div>';
+  }).join("");
+
+  // Kumulierte Statistik (alle Versuche)
+  const stats = state.quizCategoryStats || {};
+  const cumulativeHtml = CATEGORIES.map(c => {
+    const s = stats[c.id];
+    if (!s || s.total === 0) {
+      return '<div class="cat-row cat-row--empty">'
+        + '<div class="cat-row-name">' + escapeHtml(c.label) + '</div>'
+        + '<div class="cat-row-meta">noch keine Daten</div>'
+        + '</div>';
+    }
+    const p = Math.round((s.right / s.total) * 100);
+    const tier = tierForPct(p);
+    return '<div class="cat-row">'
+      + '<div class="cat-row-name">' + escapeHtml(c.label) + '</div>'
+      + '<div class="cat-bar"><div class="cat-bar-fill tier-' + tier + '" style="width:' + p + '%"></div></div>'
+      + '<div class="cat-row-meta"><span class="cat-pct">' + p + '%</span>' + s.right + '/' + s.total + ' aus ' + s.runs + ' Versuch' + (s.runs === 1 ? '' : 'en') + '</div>'
+      + '</div>';
+  }).join("");
+
+  // Verlauf der letzten Versuche
+  const hist = state.quizHistory || [];
+  const histHtml = hist.length > 0
+    ? hist.map(h => {
+        const tier = tierForPct(h.pct);
+        return '<div class="hist-row">'
+          + '<span class="hist-date">' + formatTimestamp(h.ts) + '</span>'
+          + '<span class="hist-score hist-score--' + tier + '">' + h.correct + '/' + h.total + ' &middot; ' + h.pct + '%</span>'
+          + '</div>';
+      }).join("")
+    : '<div class="cat-row-meta">noch keine vorherigen Versuche</div>';
+
+  wrap.innerHTML = ''
+    + '<div class="quiz-summary">'
+      + '<h2>Auswertung dieses Versuchs</h2>'
+      + '<div class="quiz-score">' + correctCount + ' / ' + total + '</div>'
+      + '<div class="quiz-score-label">' + pct + '% &middot; ' + escapeHtml(comment) + '</div>'
+      + '<button class="btn btn-primary" id="quizRestart">Quiz neu starten</button>'
+    + '</div>'
+    + '<div class="cat-eval">'
+      + '<h3>Pro Kategorie in diesem Lauf</h3>'
+      + '<p class="cat-eval-lead">Wo Sie sicher entscheiden &mdash; und wo der groesste Lern-Hebel liegt. Die Kategorisierung folgt der korrekt gewaehlten Methode pro Vignette.</p>'
+      + '<div class="cat-list">' + catRowsHtml + '</div>'
+    + '</div>'
+    + '<div class="cat-eval">'
+      + '<h3>Kumulierte Auswertung &uuml;ber alle Versuche</h3>'
+      + '<p class="cat-eval-lead">Lernfortschritt im Zeitverlauf &mdash; aggregiert aus allen bisherigen Quiz-Durchgaengen. Bleibt auch bei Quiz-Neustart erhalten.</p>'
+      + '<div class="cat-list">' + cumulativeHtml + '</div>'
+    + '</div>'
+    + '<div class="cat-eval">'
+      + '<h3>Verlauf (letzte 10 Versuche)</h3>'
+      + '<div class="hist-list">' + histHtml + '</div>'
+      + '<div style="margin-top:14px"><button class="btn btn-secondary" id="quizHistReset">Verlauf und Statistik zuruecksetzen</button></div>'
+    + '</div>';
+
+  document.getElementById("quizRestart").addEventListener("click", () => {
+    state.quizIndex = 0;
+    state.quizAnswers = {};
+    state.quizFinished = false;
+    state._quizRunRecorded = false;
+    state.quizOptionOrder = {};
+    state.quizFeedbackOption = {};
+    saveState();
+    renderQuiz();
+  });
+  document.getElementById("quizHistReset").addEventListener("click", () => {
+    if (!confirm("Verlauf und kumulierte Statistik wirklich loeschen? Aktueller Lauf bleibt sichtbar.")) return;
+    state.quizHistory = [];
+    state.quizCategoryStats = {};
+    saveState();
+    renderQuizSummary();
+  });
+}
+
+// Kuratierte Vergleichspaare — typische Klausur-Verwechslungen
+const COMPARE_PAIRS = [
+  { a: "rogers", b: "motivierende-gespraechsfuehrung",
+    q: "Beide stehen in personenzentrierter Tradition. Worin unterscheidet sich ihr Umgang mit Veränderungsmotivation?" },
+  { a: "rogers", b: "gewaltfreie-kommunikation",
+    q: "Beide humanistisch fundiert. Wo liegt der Unterschied zwischen Haltung und Methode?" },
+  { a: "no-blame-approach", b: "mediation",
+    q: "Klassiker der Verwechslung: Mobbing ist asymmetrisch — warum ist Mediation hier kontraindiziert und No Blame Approach passend?" },
+  { a: "no-blame-approach", b: "farsta",
+    q: "Beide adressieren Mobbing — eine ressourcenorientiert, die andere konfrontativ. Wann welcher Zugang?" },
+  { a: "farsta", b: "konfrontative-paedagogik",
+    q: "Beide arbeiten konfrontativ, aber mit unterschiedlicher Zielgruppe und Logik. Wo liegt der Unterschied?" },
+  { a: "no-blame-approach", b: "fairplayer",
+    q: "Intervention bei akutem Mobbingfall vs. langfristiges Programm — wann welches Werkzeug?" },
+  { a: "trauma-paedagogisch", b: "stabilisierung",
+    q: "Trauma-pädagogisches Handeln ist ein Konzept, Stabilisierungstechniken sind eine Technik. Wie verhalten sich Konzept und Technik zueinander?" },
+  { a: "lebensweltorientiert", b: "sozialraumorientierung",
+    q: "Beide konzeptionellen Grundlagen — wo überlappen sie, wo ist der jeweilige Eigensinn?" },
+  { a: "empowerment", b: "lebensweltorientiert",
+    q: "Verwandte kritische Tradition. Was ist der Fokus jeweils — und wo unterscheidet sich der Anspruch?" },
+  { a: "systemisch", b: "klaerungsorientierte-beratung",
+    q: "Beide arbeiten mit Strukturierung. Wo liegt der theoretische Unterschied — Konstruktivismus vs. Schemamodell?" },
+  { a: "genogramm", b: "biografiearbeit",
+    q: "Beide visuell-narrativ angelegt. Was unterscheidet sie in Reichweite und Anlass?" },
+  { a: "klassenrat", b: "fairplayer",
+    q: "Demokratisches Mitbestimmungsformat vs. evidenzbasiertes Programm. Wann nutzt welches?" },
+  { a: "soziometrie", b: "klassenrat",
+    q: "Diagnostisches Instrument vs. Intervention. Was kommt zuerst — und warum?" },
+  { a: "schutzauftrag", b: "case-management",
+    q: "Pflichtverfahren bei Kindeswohlgefährdung vs. Steuerungslogik komplexer Fälle. Wie greifen sie ineinander?" },
+  { a: "rogers", b: "klaerungsorientierte-beratung",
+    q: "Klärungsorientierte Beratung wurzelt in Rogers — und geht darüber hinaus. Wo endet Beratung, wo beginnt vertiefte Klärung?" }
+];
+
+function findComparePairsFor(methodId) {
+  if (!Array.isArray(COMPARE_PAIRS)) return [];
+  return COMPARE_PAIRS.filter(p => p.a === methodId || p.b === methodId);
+}
+
+function loadComparePair(pair) {
+  if (!pair) return;
+  // Stellt sicher, dass die Compare-Selects existieren — sonst Mode setzen
+  if (!document.getElementById("compareA")) {
+    setMode("vergleichen");
+  }
+  // Falls die Selects noch nicht initialisiert sind, init nachholen
+  const aSel = document.getElementById("compareA");
+  const bSel = document.getElementById("compareB");
+  if (!aSel || !bSel) return;
+  if (!aSel.dataset.init) {
+    renderCompareSelects();
+  }
+  aSel.value = pair.a;
+  bSel.value = pair.b;
+  const promptBox = document.getElementById("comparePromptBox");
+  if (promptBox) {
+    promptBox.innerHTML = '<div class="compare-prompt"><strong>Leitfrage:</strong> ' + escapeHtml(pair.q) + '</div>';
+  }
+  renderCompareGrid();
+  const grid = document.getElementById("compareGrid");
+  if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderComparePairs() {
+  const list = document.getElementById("comparePairsList");
+  if (!list) return;
+  list.innerHTML = COMPARE_PAIRS.map((p, i) => {
+    const ma = getMethod(p.a);
+    const mb = getMethod(p.b);
+    if (!ma || !mb) return "";
+    return '<button class="compare-pair" data-idx="' + i + '">'
+      + '<div class="compare-pair-names">'
+        + escapeHtml(ma.name) + '<span class="compare-pair-vs">vs.</span>' + escapeHtml(mb.name)
+      + '</div>'
+      + '<div class="compare-pair-q">' + escapeHtml(p.q) + '</div>'
+    + '</button>';
+  }).join("");
+  list.querySelectorAll(".compare-pair").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = COMPARE_PAIRS[parseInt(btn.dataset.idx, 10)];
+      loadComparePair(p);
+    });
+  });
+}
+
+function renderCompareSelects() {
+  const groups = CATEGORIES.map(c => {
+    const items = METHODS.filter(m => m.category === c.id);
+    return `<optgroup label="${escapeHtml(c.label)}">${items.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join("")}</optgroup>`;
+  }).join("");
+  const a = document.getElementById("compareA");
+  const b = document.getElementById("compareB");
+  if (!a.dataset.init) {
+    a.innerHTML = groups;
+    b.innerHTML = groups;
+    a.value = METHODS[0].id;
+    b.value = METHODS[1].id;
+    a.addEventListener("change", () => {
+      const promptBox = document.getElementById("comparePromptBox");
+      if (promptBox) promptBox.innerHTML = "";
+      renderCompareGrid();
+    });
+    b.addEventListener("change", () => {
+      const promptBox = document.getElementById("comparePromptBox");
+      if (promptBox) promptBox.innerHTML = "";
+      renderCompareGrid();
+    });
+    a.dataset.init = "1";
+  }
+  renderComparePairs();
+  renderCompareGrid();
+}
+
+function comparePanelHtml(m) {
+  if (!m) return "";
+  return `
+    <div class="compare-panel">
+      <h3>${escapeHtml(m.name)}</h3>
+      <div class="meta">${escapeHtml(getCatLabel(m.category))} &middot; ${escapeHtml(m.founder)} &middot; ${escapeHtml(m.year)}</div>
+      <div class="compare-section"><h4>Kurz</h4><p>${escapeHtml(m.short)}</p></div>
+      <div class="compare-section"><h4>Theorie</h4><p>${escapeHtml(m.theory)}</p></div>
+      <div class="compare-section"><h4>Anwendung</h4><p>${escapeHtml(m.application)}</p></div>
+      <div class="compare-section"><h4>Schritte</h4><ol>${m.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
+      <div class="compare-section"><h4>Stärken</h4><p>${escapeHtml(m.strengths)}</p></div>
+      <div class="compare-section"><h4>Grenzen</h4><p>${escapeHtml(m.limitations)}</p></div>
+    </div>
+  `;
+}
+
+function renderCompareGrid() {
+  const a = getMethod(document.getElementById("compareA").value);
+  const b = getMethod(document.getElementById("compareB").value);
+  document.getElementById("compareGrid").innerHTML = comparePanelHtml(a) + comparePanelHtml(b);
+}
+
+function buildLernpfadSequence() {
+  const seq = [];
+  CATEGORIES.forEach((cat, ci) => {
+    if (ci > 0) {
+      seq.push({ type: "transition", category: cat });
+    }
+    METHODS.filter(m => m.category === cat.id).forEach(m => {
+      seq.push({ type: "method", method: m });
+    });
+  });
+  // Abschluss-Profil als letzter Schritt
+  seq.push({ type: "profile" });
+  return seq;
+}
+
+const LERNPFAD_SEQ = buildLernpfadSequence();
+
+function getStance(methodId) {
+  const p = (state.lernpfadProfil || {})[methodId];
+  return p ? (p.stance || "") : "";
+}
+function getNote(methodId) {
+  const p = (state.lernpfadProfil || {})[methodId];
+  return p ? (p.note || "") : "";
+}
+function setStance(methodId, stance) {
+  state.lernpfadProfil = state.lernpfadProfil || {};
+  const cur = state.lernpfadProfil[methodId] || { stance: "", note: "" };
+  cur.stance = (cur.stance === stance) ? "" : stance; // Toggle: zweites Klicken auf gleiche Wahl loescht
+  state.lernpfadProfil[methodId] = cur;
+  saveState();
+}
+function setNote(methodId, note) {
+  state.lernpfadProfil = state.lernpfadProfil || {};
+  const cur = state.lernpfadProfil[methodId] || { stance: "", note: "" };
+  cur.note = note;
+  state.lernpfadProfil[methodId] = cur;
+  saveState();
+}
+
+function renderSelbsteinschaetzung(m) {
+  const stance = getStance(m.id);
+  const note = getNote(m.id);
+  return ''
+    + '<div class="selbst-block">'
+      + '<div class="selbst-label">Selbsteinschaetzung &mdash; was traue ich mir bei dieser Methode zu?</div>'
+      + '<div class="selbst-stance-row">'
+        + '<button class="stance-btn stance-zutrau' + (stance === 'zutrau' ? ' active' : '') + '" data-stance="zutrau">Zutraue ich mir</button>'
+        + '<button class="stance-btn stance-unsicher' + (stance === 'unsicher' ? ' active' : '') + '" data-stance="unsicher">Noch unsicher</button>'
+        + '<button class="stance-btn stance-meide' + (stance === 'meide' ? ' active' : '') + '" data-stance="meide">Meide ich eher</button>'
+      + '</div>'
+      + '<label class="selbst-note-label" for="noteFor_' + escapeHtml(m.id) + '">Meine Begruendung oder Notiz (wird lokal gespeichert):</label>'
+      + '<textarea class="selbst-note" id="noteFor_' + escapeHtml(m.id) + '" data-method="' + escapeHtml(m.id) + '" rows="3" placeholder="Was waere eine eigene Erfahrung, eine Voraussetzung, eine Grenze, auf die Sie sich beziehen?">' + escapeHtml(note) + '</textarea>'
+      + '<div class="selbst-saved" id="savedHint_' + escapeHtml(m.id) + '"></div>'
+    + '</div>';
+}
+
+function renderProfileView() {
+  // Profil zusammenstellen: pro Stance Liste der Methoden + Notizen
+  const profil = state.lernpfadProfil || {};
+  const groups = {
+    zutrau: { label: "Zutraue ich mir", methods: [], cls: "zutrau" },
+    unsicher: { label: "Noch unsicher", methods: [], cls: "unsicher" },
+    meide: { label: "Meide ich eher", methods: [], cls: "meide" },
+    offen: { label: "Noch nicht eingeschaetzt", methods: [], cls: "offen" }
+  };
+  METHODS.forEach(m => {
+    const stance = (profil[m.id] && profil[m.id].stance) || "";
+    if (groups[stance]) groups[stance].methods.push(m);
+    else groups.offen.methods.push(m);
+  });
+
+  const totalEingeschätzt = groups.zutrau.methods.length + groups.unsicher.methods.length + groups.meide.methods.length;
+  const notesCount = METHODS.filter(m => (profil[m.id] && profil[m.id].note && profil[m.id].note.trim().length > 0)).length;
+
+  // Block pro Gruppe
+  function blockHtml(g) {
+    if (g.methods.length === 0 && g.cls !== "offen") return ''
+      + '<div class="profile-group profile-group--' + g.cls + '">'
+        + '<h3>' + escapeHtml(g.label) + ' <span class="profile-count">0</span></h3>'
+        + '<p class="profile-empty">Hier ist noch keine Methode einsortiert.</p>'
+      + '</div>';
+    if (g.methods.length === 0 && g.cls === "offen") return "";
+    const itemsHtml = g.methods.map(m => {
+      const note = (profil[m.id] && profil[m.id].note) || "";
+      return ''
+        + '<div class="profile-item">'
+          + '<div class="profile-item-head">'
+            + '<button class="profile-item-link" data-id="' + escapeHtml(m.id) + '">' + escapeHtml(m.name) + '</button>'
+            + '<span class="profile-item-cat">' + escapeHtml(getCatLabel(m.category)) + '</span>'
+          + '</div>'
+          + (note ? '<div class="profile-item-note">' + escapeHtml(note) + '</div>' : '')
+        + '</div>';
+    }).join("");
+    return ''
+      + '<div class="profile-group profile-group--' + g.cls + '">'
+        + '<h3>' + escapeHtml(g.label) + ' <span class="profile-count">' + g.methods.length + '</span></h3>'
+        + '<div class="profile-list">' + itemsHtml + '</div>'
+      + '</div>';
+  }
+
+  const printAllNotesHtml = METHODS
+    .filter(m => (profil[m.id] && profil[m.id].note && profil[m.id].note.trim().length > 0))
+    .map(m => {
+      const stance = profil[m.id].stance || "offen";
+      const stanceLabel = groups[stance] ? groups[stance].label : "Noch nicht eingeschaetzt";
+      return ''
+        + '<div class="profile-note-card profile-note-card--' + stance + '">'
+          + '<div class="profile-note-head">'
+            + '<strong>' + escapeHtml(m.name) + '</strong>'
+            + ' <span class="profile-note-cat">' + escapeHtml(getCatLabel(m.category)) + '</span>'
+            + ' <span class="profile-note-stance profile-note-stance--' + stance + '">' + escapeHtml(stanceLabel) + '</span>'
+          + '</div>'
+          + '<div class="profile-note-body">' + escapeHtml(profil[m.id].note) + '</div>'
+        + '</div>';
+    }).join("");
+
+  return ''
+    + '<div class="profile-view">'
+      + '<div class="profile-head">'
+        + '<div class="lernpfad-cat">Abschluss</div>'
+        + '<h2>Mein Methodenprofil</h2>'
+        + '<p class="profile-lead">Ihr persoenlicher Stand &mdash; was Sie sich zutrauen, wo Sie noch unsicher sind, was Sie bewusst meiden. Alle Eintraege sind nur lokal in diesem Browser gespeichert. Klick auf einen Methodenname oeffnet die Methodenkarte.</p>'
+        + '<div class="profile-stats">'
+          + '<div class="profile-stat"><div class="profile-stat-num">' + totalEingeschätzt + '</div><div class="profile-stat-lbl">von ' + METHODS.length + ' eingeschaetzt</div></div>'
+          + '<div class="profile-stat"><div class="profile-stat-num">' + groups.zutrau.methods.length + '</div><div class="profile-stat-lbl">zutrauen</div></div>'
+          + '<div class="profile-stat"><div class="profile-stat-num">' + groups.unsicher.methods.length + '</div><div class="profile-stat-lbl">unsicher</div></div>'
+          + '<div class="profile-stat"><div class="profile-stat-num">' + groups.meide.methods.length + '</div><div class="profile-stat-lbl">meiden</div></div>'
+          + '<div class="profile-stat"><div class="profile-stat-num">' + notesCount + '</div><div class="profile-stat-lbl">Notizen</div></div>'
+        + '</div>'
+      + '</div>'
+      + blockHtml(groups.zutrau)
+      + blockHtml(groups.unsicher)
+      + blockHtml(groups.meide)
+      + blockHtml(groups.offen)
+      + (notesCount > 0
+          ? '<div class="profile-notes-block"><h3>Meine Begruendungen und Notizen</h3>' + printAllNotesHtml + '</div>'
+          : '<div class="profile-notes-block"><h3>Meine Begruendungen und Notizen</h3><p class="profile-empty">Noch keine Notizen erfasst. Beim Durchlauf des Lernpfads koennen Sie zu jeder Methode eine eigene Begruendung hinterlegen.</p></div>')
+      + '<div class="profile-actions">'
+        + '<button class="btn btn-secondary" id="profileExport">Profil als Text kopieren</button>'
+        + '<button class="btn btn-secondary" id="profilePrint">Profil drucken</button>'
+        + '<button class="btn btn-secondary" id="profileReset">Profil zuruecksetzen</button>'
+      + '</div>'
+    + '</div>';
+}
+
+function renderLernpfad() {
+  const wrap = document.getElementById("lernpfadWrap");
+  if (state.lernpfadIndex >= LERNPFAD_SEQ.length) state.lernpfadIndex = LERNPFAD_SEQ.length - 1;
+  if (state.lernpfadIndex < 0) state.lernpfadIndex = 0;
+  const item = LERNPFAD_SEQ[state.lernpfadIndex];
+  const idx = state.lernpfadIndex;
+  const total = LERNPFAD_SEQ.length;
+
+  let body = "";
+  let isMethod = false;
+  if (item.type === "transition") {
+    body = `
+      <div class="transition-card">
+        <div class="label">Übergang &mdash; Reflexion</div>
+        <h2>Nächster Bereich: ${escapeHtml(item.category.label)}</h2>
+        <p>Welche dieser Methoden würden Sie sich im Praktikum zutrauen? Was ist Ihre Begründung &mdash; auf welche eigene Erfahrung, welche Voraussetzung, welche Grenze stützen Sie sich?</p>
+      </div>
+    `;
+  } else if (item.type === "profile") {
+    body = renderProfileView();
+  } else {
+    const m = item.method;
+    isMethod = true;
+    body = `
+      <div class="lernpfad-card">
+        <div class="lernpfad-cat">${escapeHtml(getCatLabel(m.category))}</div>
+        <h2>${escapeHtml(m.name)}</h2>
+        <div class="meta">${escapeHtml(m.founder)} &middot; ${escapeHtml(m.year)}</div>
+        <div class="section"><h3>Kurz</h3><p>${escapeHtml(m.short)}</p></div>
+        <div class="section"><h3>Theorie</h3><p>${escapeHtml(m.theory)}</p></div>
+        <div class="section"><h3>Anwendung</h3><p>${escapeHtml(m.application)}</p></div>
+        ${m.example ? `<div class="section example-section"><h3>Beispielfall aus der Praxis</h3><p>${escapeHtml(m.example)}</p></div>` : ""}
+        <div class="section"><h3>Voraussetzungen</h3><p>${escapeHtml(m.prerequisites)}</p></div>
+        <div class="section"><h3>Schritte</h3><ol>${m.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
+        <div class="section"><h3>Stärken</h3><p>${escapeHtml(m.strengths)}</p></div>
+        <div class="section"><h3>Grenzen</h3><p>${escapeHtml(m.limitations)}</p></div>
+        <div class="section sources"><h3>Quellen</h3><ul>${m.sources.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>
+        ${renderSelbsteinschaetzung(m)}
+      </div>
+    `;
+  }
+
+  // Direkt-Sprung zum Profil immer erreichbar (ausser auf der Profil-Seite selbst)
+  const jumpToProfileBtn = (item.type !== "profile")
+    ? '<button class="btn btn-secondary" id="lpJumpProfile">Mein Profil ansehen</button>'
+    : '';
+
+  wrap.innerHTML = `
+    <div class="lernpfad-progress">
+      <span>Schritt ${idx + 1} von ${total}</span>
+      ${jumpToProfileBtn}
+    </div>
+    <div class="quiz-bar"><div class="quiz-bar-fill" style="width:${((idx + 1) / total) * 100}%"></div></div>
+    ${body}
+    <div class="lernpfad-nav">
+      <button class="btn btn-secondary" id="lpPrev" ${idx === 0 ? "disabled" : ""}>Zurück</button>
+      <button class="btn btn-primary" id="lpNext" ${idx === total - 1 ? "disabled" : ""}>Weiter</button>
+    </div>
+  `;
+  document.getElementById("lpPrev").addEventListener("click", () => {
+    state.lernpfadIndex--;
+    saveState();
+    renderLernpfad();
+  });
+  document.getElementById("lpNext").addEventListener("click", () => {
+    state.lernpfadIndex++;
+    saveState();
+    renderLernpfad();
+  });
+  const jumpBtn = document.getElementById("lpJumpProfile");
+  if (jumpBtn) {
+    jumpBtn.addEventListener("click", () => {
+      state.lernpfadIndex = LERNPFAD_SEQ.length - 1;
+      saveState();
+      renderLernpfad();
+    });
+  }
+
+  // Selbsteinschaetzung-Buttons binden (nur bei method-Item)
+  if (isMethod) {
+    const m = item.method;
+    wrap.querySelectorAll(".stance-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setStance(m.id, btn.dataset.stance);
+        renderLernpfad();
+      });
+    });
+    const ta = wrap.querySelector(".selbst-note");
+    if (ta) {
+      let saveTimer = null;
+      ta.addEventListener("input", () => {
+        clearTimeout(saveTimer);
+        const hint = document.getElementById("savedHint_" + m.id);
+        if (hint) hint.textContent = "Wird gespeichert...";
+        saveTimer = setTimeout(() => {
+          setNote(m.id, ta.value);
+          if (hint) {
+            hint.textContent = "Gespeichert.";
+            setTimeout(() => { if (hint.textContent === "Gespeichert.") hint.textContent = ""; }, 1800);
+          }
+        }, 500);
+      });
+    }
+  }
+
+  // Profil-Aktionen binden
+  if (item.type === "profile") {
+    wrap.querySelectorAll(".profile-item-link").forEach(el => {
+      el.addEventListener("click", () => openDetail(el.dataset.id));
+    });
+    const exp = document.getElementById("profileExport");
+    if (exp) exp.addEventListener("click", () => exportProfileAsText());
+    const prn = document.getElementById("profilePrint");
+    if (prn) prn.addEventListener("click", () => window.print());
+    const rst = document.getElementById("profileReset");
+    if (rst) rst.addEventListener("click", () => {
+      if (!confirm("Profil wirklich loeschen? Alle Selbsteinschaetzungen und Notizen gehen verloren.")) return;
+      state.lernpfadProfil = {};
+      saveState();
+      renderLernpfad();
+    });
+  }
+  // Glossar-Markup auf alle Lernpfad-Inhalte anwenden (Methodenkarte, Profil-Notizen)
+  applyGlossaryMarkup(wrap);
+}
+
+function exportProfileAsText() {
+  const profil = state.lernpfadProfil || {};
+  const lines = [];
+  lines.push("MEIN METHODENPROFIL — Methodenkoffer Schulsozialarbeit");
+  lines.push("Stand: " + new Date().toLocaleString("de-DE"));
+  lines.push("");
+  const groups = [
+    { stance: "zutrau", label: "ZUTRAUE ICH MIR" },
+    { stance: "unsicher", label: "NOCH UNSICHER" },
+    { stance: "meide", label: "MEIDE ICH EHER" }
+  ];
+  groups.forEach(g => {
+    const list = METHODS.filter(m => profil[m.id] && profil[m.id].stance === g.stance);
+    if (list.length === 0) return;
+    lines.push("== " + g.label + " (" + list.length + ") ==");
+    list.forEach(m => {
+      lines.push("- " + m.name + " (" + getCatLabel(m.category) + ")");
+      const note = profil[m.id].note;
+      if (note && note.trim()) {
+        note.trim().split(/\n+/).forEach(ln => lines.push("    " + ln));
+      }
+    });
+    lines.push("");
+  });
+  const text = lines.join("\n");
+  // In Zwischenablage kopieren
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => alert("Profil in die Zwischenablage kopiert. Sie koennen es jetzt in ein Dokument oder eine E-Mail einfuegen."),
+      () => fallbackCopy(text)
+    );
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); alert("Profil in die Zwischenablage kopiert."); }
+  catch (e) { prompt("Profil zum Kopieren markieren (Strg+C):", text); }
+  document.body.removeChild(ta);
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  saveState();
+  // Mode-Buttons: aktiver Tab, korrekte ARIA + Tab-Focus (Roving Tabindex)
+  document.querySelectorAll(".mode-btn").forEach(b => {
+    const isActive = b.dataset.mode === mode;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-selected", isActive ? "true" : "false");
+    b.setAttribute("tabindex", isActive ? "0" : "-1");
+  });
+  // Tabpanels: aktives sichtbar, andere mit hidden-Attribut (auch fuer Screenreader)
+  document.querySelectorAll(".view").forEach(v => {
+    v.classList.remove("active");
+    v.hidden = true;
+  });
+  const activeView = document.getElementById("view-" + mode);
+  if (activeView) {
+    activeView.classList.add("active");
+    activeView.hidden = false;
+  }
+
+  if (mode === "nachschlagen") {
+    renderChips();
+    renderGrid();
+  } else if (mode === "quiz") {
+    renderQuiz();
+  } else if (mode === "vergleichen") {
+    renderCompareSelects();
+  } else if (mode === "lernpfad") {
+    renderLernpfad();
+  } else if (mode === "glossar") {
+    renderGlossar();
+  }
+}
+
+function init() {
+  loadState();
+
+  document.getElementById("modeSwitcher").addEventListener("click", e => {
+    if (e.target.matches(".mode-btn")) {
+      setMode(e.target.dataset.mode);
+    }
+  });
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.searchTerm = e.target.value;
+    renderGrid();
+  });
+
+  const glSearch = document.getElementById("glossarSearch");
+  if (glSearch) {
+    glSearch.addEventListener("input", () => renderGlossar());
+  }
+
+  // Fokus-Management fuer Modals: vor Oeffnen merken, nach Schliessen zurueck
+  let _focusBeforeModal = null;
+  function openOverlay(overlayId, focusTargetSelector) {
+    _focusBeforeModal = document.activeElement;
+    const ov = document.getElementById(overlayId);
+    ov.classList.add("active");
+    ov.setAttribute("aria-hidden", "false");
+    // Fokus in den Modal-Inhalt setzen
+    setTimeout(() => {
+      const target = overlayId === "detailOverlay"
+        ? document.getElementById("detailClose")
+        : document.getElementById("infoClose");
+      if (target) target.focus();
+    }, 30);
+  }
+  function closeOverlay(ov) {
+    ov.classList.remove("active");
+    ov.setAttribute("aria-hidden", "true");
+    if (_focusBeforeModal && typeof _focusBeforeModal.focus === "function") {
+      _focusBeforeModal.focus();
+      _focusBeforeModal = null;
+    }
+  }
+  // Detail-Overlay-Open-Fluss: openDetail ruft .classList.add direkt; wir setzen Fokus zentral hier
+  const detailOv = document.getElementById("detailOverlay");
+  const observer = new MutationObserver(() => {
+    if (detailOv.classList.contains("active")) {
+      detailOv.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        const closeBtn = document.getElementById("detailClose");
+        if (closeBtn) closeBtn.focus();
+      }, 30);
+    } else {
+      detailOv.setAttribute("aria-hidden", "true");
+    }
+  });
+  observer.observe(detailOv, { attributes: true, attributeFilter: ["class"] });
+
+  document.getElementById("infoBtn").addEventListener("click", () => {
+    openOverlay("infoOverlay");
+  });
+  document.getElementById("infoClose").addEventListener("click", () => {
+    closeOverlay(document.getElementById("infoOverlay"));
+  });
+
+  document.querySelectorAll(".overlay").forEach(ov => {
+    ov.addEventListener("click", e => {
+      if (e.target === ov) closeOverlay(ov);
+    });
+  });
+
+  // Tablist: Pfeil-Tasten-Navigation (WAI-ARIA Pattern)
+  const tabs = Array.from(document.querySelectorAll('.mode-btn[role="tab"]'));
+  document.getElementById("modeSwitcher").addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+    const currentIdx = tabs.findIndex(t => t === document.activeElement);
+    if (currentIdx === -1) return;
+    let newIdx = currentIdx;
+    if (e.key === "ArrowLeft") newIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+    else if (e.key === "ArrowRight") newIdx = (currentIdx + 1) % tabs.length;
+    else if (e.key === "Home") newIdx = 0;
+    else if (e.key === "End") newIdx = tabs.length - 1;
+    e.preventDefault();
+    tabs[newIdx].focus();
+    setMode(tabs[newIdx].dataset.mode);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".overlay.active").forEach(o => closeOverlay(o));
+    }
+  });
+
+  setMode(state.mode || "nachschlagen");
+}
+
+init();
+</script>
+</body>
+</html>
